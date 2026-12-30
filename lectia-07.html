@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecția 7: Repetiții</title>
+<style>
+  :root { --albastru: #1b4f72; --cadru: #c9d6df; --gri: #5d6d7e; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f7f7fb; color: #000; margin: 0; line-height: 1.55; }
+  .banner { background: #1b4f72; color: #ffffff; padding: 14px 24px; font-size: 18px; font-weight: bold; }
+  .pagina { max-width: 980px; margin: 0 auto; padding: 24px; }
+  h1 { color: #000; font-size: 28px; margin-top: 8px; }
+  h2 { color: #000; font-size: 20px; margin-top: 32px; border-bottom: 2px solid var(--albastru); padding-bottom: 4px; }
+  h3 { color: #000; font-size: 17px; margin-top: 22px; }
+  .card-colorat { background: #eaf2f8; border-left: 6px solid var(--albastru); border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
+  .atentie { background: #fdf2e9; border-left: 6px solid #d35400; border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; background: #ffffff; }
+  th, td { border: 1px solid var(--cadru); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #eaf2f8; }
+  code { background: #eef1f4; padding: 1px 5px; border-radius: 4px; font-family: Consolas, monospace; }
+  pre.python { background: #ffffff; border: 1px solid var(--cadru); border-radius: 10px; padding: 14px; font-family: Consolas, monospace; font-size: 15px; white-space: pre-wrap; margin: 0; }
+  .doua-coloane { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; margin: 12px 0; }
+  @media (max-width: 720px) { .doua-coloane { grid-template-columns: 1fr; } }
+  .eticheta { font-weight: bold; margin-bottom: 8px; font-size: 15px; }
+  .scratch { background: #ffffff; border: 1px solid var(--cadru); border-radius: 10px; padding: 16px; }
+  .exercitiu { background: #ffffff; border: 1px solid var(--cadru); border-radius: 10px; padding: 16px; margin: 18px 0; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--albastru); font-weight: bold; }
+  .quiz { background: #ffffff; border: 1px solid var(--cadru); border-radius: 10px; padding: 16px 20px; margin: 12px 0; }
+  .quiz label { display: block; margin: 4px 0; }
+  .quiz p { margin: 14px 0 6px 0; }
+  button { background: var(--albastru); color: #ffffff; border: none; border-radius: 8px; padding: 10px 18px; font-size: 15px; cursor: pointer; margin: 6px 0; }
+  button:hover { opacity: 0.9; }
+  .rezultat { font-weight: bold; margin-top: 10px; min-height: 22px; }
+  textarea { width: 100%; min-height: 160px; font-family: Consolas, monospace; font-size: 15px; border: 1px solid var(--cadru); border-radius: 8px; padding: 10px; box-sizing: border-box; background: #ffffff; }
+  .iesire { background: #1e1e1e; color: #e6e6e6; font-family: Consolas, monospace; font-size: 15px; border-radius: 8px; padding: 12px; min-height: 60px; white-space: pre-wrap; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<div class="banner">PyTeens 10 - Python din Scratch 3.0</div>
+
+<div class="pagina">
+
+
+  <h1>Lecția 7: Repetiții</h1>
+
+  <div class="card-colorat">
+    <p>În această lecție învățăm cum facem ca un bloc de instrucțiuni să se execute de mai multe ori. În Scratch există trei blocuri de repetiție. În Python există două instrucțiuni, <code>for</code> și <code>while</code>, iar Python nu are un bloc separat pentru „la infinit”.</p>
+  </div>
+
+  <h2>1. Ce este o repetiție</h2>
+  <p>O repetiție (sau buclă) execută același grup de instrucțiuni de mai multe ori. Grupul de instrucțiuni din interiorul buclei se numește <strong>corpul buclei</strong>. În Python, corpul buclei se scrie cu indentare, exact ca în lecția 1.</p>
+
+  <h2>2. Repetă de un număr de ori</h2>
+  <p>În Scratch folosim blocul <code>repetă (5)</code>. În Python folosim <code>for</code> împreună cu <code>range(5)</code>.</p>
+
+  <div class="doua-coloane">
+    <div>
+      <div class="eticheta">Scratch</div>
+      <div class="scratch"><pre class="blocks">
+repetă (5)
+  spune [Salut]
+end
+</pre></div>
+    </div>
+    <div>
+      <div class="eticheta">Python</div>
+      <pre class="python"># Bucla se execută de 5 ori
+for contor in range(5):
+    # Afișăm mesajul la fiecare pas
+    print("Salut")</pre>
+    </div>
+  </div>
+
+  <div class="card-colorat">
+    <p><code>range(5)</code> produce numerele 0, 1, 2, 3, 4. Sunt 5 valori, dar încep de la 0. Dacă scriem <code>range(1, 6)</code>, obținem 1, 2, 3, 4, 5. Capătul din dreapta, 6, nu este inclus.</p>
+  </div>
+
+  <h2>3. Repetă până când</h2>
+  <p>Blocul Scratch <code>repetă până când &lt;condiție&gt;</code> execută corpul buclei până când condiția devine adevărată. În Python, același lucru se scrie cu <code>while</code>, dar condiția trebuie negată: cât timp condiția Scratch <em>nu</em> este adevărată, bucla continuă.</p>
+
+  <div class="doua-coloane">
+    <div>
+      <div class="eticheta">Scratch</div>
+      <div class="scratch"><pre class="blocks">
+setează [scor v] la (0)
+repetă până când &lt;(scor v) = (6)&gt;
+  modifică [scor v] cu (2)
+  spune (scor v)
+end
+</pre></div>
+    </div>
+    <div>
+      <div class="eticheta">Python</div>
+      <pre class="python"># Creăm variabila scor și îi dăm valoarea 0
+scor = 0
+# Bucla continuă cât timp scorul nu este 6
+while scor != 6:
+    # Mărim scorul cu 2
+    scor = scor + 2
+    # Afișăm scorul nou
+    print(scor)</pre>
+    </div>
+  </div>
+
+  <div class="atentie">
+    <p>Atenție la condiție. Dacă în exemplul de mai sus am fi scris <code>while scor != 5:</code>, scorul ar fi trecut prin valorile 2, 4, 6, 8 și tot mai departe, fără să ajungă niciodată la 5. Bucla nu s-ar fi oprit niciodată. Verificați mereu că valoarea din condiție poate fi atinsă.</p>
+  </div>
+
+  <h2>4. Repetă la infinit</h2>
+  <p>Blocul Scratch <code>la infinit</code> execută corpul buclei fără oprire. În Python, același lucru se scrie cu <code>while True:</code>.</p>
+
+  <div class="doua-coloane">
+    <div>
+      <div class="eticheta">Scratch</div>
+      <div class="scratch"><pre class="blocks">
+la infinit
+  mergi (10) pași
+end
+</pre></div>
+    </div>
+    <div>
+      <div class="eticheta">Python</div>
+      <pre class="python"># Condiția True este mereu adevărată,
+# deci bucla nu se oprește singură
+while True:
+    # Afișăm mesajul la fiecare pas
+    print("Salut")</pre>
+    </div>
+  </div>
+
+  <div class="atentie">
+    <p>Nu rulați în caseta de la finalul lecției un <code>while True</code> fără <code>break</code>. Browserul rulează codul pe același fir de execuție, iar o buclă infinită blochează pagina până când închideți fereastra.</p>
+  </div>
+
+  <h2>5. De ce nu există „forever” în Python</h2>
+  <p>Python nu are niciun cuvânt rezervat <code>forever</code>. Motivul este că Python are două instrucțiuni de repetiție, <code>for</code> și <code>while</code>, iar fiecare are o regulă clară:</p>
+  <ul>
+    <li><code>for</code> parcurge un număr cunoscut de valori, de exemplu cele date de <code>range</code>.</li>
+    <li><code>while</code> continuă cât timp o condiție este adevărată.</li>
+  </ul>
+  <p>Scratch are câte un bloc special pentru fiecare caz, inclusiv <code>la infinit</code>. Python nu adaugă un al treilea tip de buclă pentru acest caz. Îl obține din <code>while</code>, dând condiției valoarea <code>True</code>. Valoarea <code>True</code> este mereu adevărată, deci condiția nu se schimbă niciodată. „Forever” este deci <code>while True</code>, scris explicit.</p>
+
+  <h2>6. Ieșirea din buclă: break</h2>
+  <p>Instrucțiunea <code>break</code> oprește imediat bucla în care se află, chiar dacă condiția este încă adevărată. Este singura modalitate de a ieși dintr-un <code>while True</code>.</p>
+
+  <div class="doua-coloane">
+    <div>
+      <div class="eticheta">Python</div>
+      <pre class="python"># Creăm contorul și îi dăm valoarea 0
+contor = 0
+# Bucla infinită
+while True:
+    # Mărim contorul cu 1
+    contor = contor + 1
+    # Afișăm contorul
+    print(contor)
+    # Când contorul ajunge la 3, oprim bucla
+    if contor == 3:
+        break</pre>
+    </div>
+    <div>
+      <div class="eticheta">Ce se afișează</div>
+      <pre class="python"># Rezultatul:
+1
+2
+3</pre>
+    </div>
+  </div>
+
+  <p>Instrucțiunea <code>if</code> este explicată în detaliu într-o lecție următoare. Aici urmăriți doar rolul lui <code>break</code>.</p>
+
+  <h3>Trecerea la pasul următor: continue</h3>
+  <p>Instrucțiunea <code>continue</code> sare peste restul corpului buclei pentru pasul curent și trece imediat la pasul următor. Bucla nu se oprește, spre deosebire de <code>break</code>.</p>
+
+  <div class="doua-coloane">
+    <div>
+      <div class="eticheta">Python</div>
+      <pre class="python"># Parcurgem numerele de la 1 la 5
+for numar in range(1, 6):
+    # Dacă numărul este 3, trecem direct la pasul următor
+    if numar == 3:
+        continue
+    # Această linie nu se execută pentru numărul 3
+    print(numar)</pre>
+    </div>
+    <div>
+      <div class="eticheta">Ce se afișează</div>
+      <pre class="python"># Rezultatul:
+1
+2
+4
+5</pre>
+    </div>
+  </div>
+
+  <h2>7. Exerciții</h2>
+  <p>Pentru fiecare exercițiu, scrieți codul Python în cadrul dat. Răspunsul este ascuns sub exercițiu.</p>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 7.1.</strong> Scrieți un program Python care afișează <code>Bravo</code> de 4 ori.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+repetă (4)
+  spune [Bravo]
+end
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <pre class="python"></pre>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Bucla se execută de 4 ori
+for contor in range(4):
+    # Afișăm mesajul la fiecare pas
+    print("Bravo")</pre>
+    </details>
+  </div>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 7.2.</strong> Scrieți un program Python care afișează numerele de la 1 la 10.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Indiciu</div>
+        <div class="scratch">Folosiți <code>for</code> și <code>range(1, 11)</code>. Capătul 11 nu este inclus.</div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <pre class="python"></pre>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Parcurgem numerele de la 1 la 10
+for numar in range(1, 11):
+    # Afișăm numărul curent
+    print(numar)</pre>
+    </details>
+  </div>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 7.3.</strong> Scrieți un program Python care pornește variabila <code>scor</code> de la 0 și o mărește cu 2, până ajunge la 10. Afișați fiecare valoare.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+setează [scor v] la (0)
+repetă până când &lt;(scor v) = (10)&gt;
+  modifică [scor v] cu (2)
+  spune (scor v)
+end
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <pre class="python"></pre>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Creăm variabila scor
+scor = 0
+# Bucla se oprește când scorul ajunge la 10
+while scor != 10:
+    # Mărim scorul cu 2
+    scor = scor + 2
+    # Afișăm scorul nou
+    print(scor)</pre>
+    </details>
+  </div>
+
+  <h2>8. Quiz</h2>
+  <div class="quiz" id="quiz">
+    <p><strong>1. Care bloc Scratch repetă la infinit?</strong></p>
+    <label><input type="radio" name="intrebarea1" value="a"> a) repetă (10)</label>
+    <label><input type="radio" name="intrebarea1" value="b"> b) la infinit</label>
+    <label><input type="radio" name="intrebarea1" value="c"> c) repetă până când</label>
+
+    <p><strong>2. Ce afișează programul?</strong></p>
+    <pre class="python">for contor in range(3):
+    print(contor)</pre>
+    <label><input type="radio" name="intrebarea2" value="a"> a) 1 2 3</label>
+    <label><input type="radio" name="intrebarea2" value="b"> b) 0 1 2</label>
+    <label><input type="radio" name="intrebarea2" value="c"> c) 0 1 2 3</label>
+
+    <p><strong>3. Cum scriem „la infinit” în Python?</strong></p>
+    <label><input type="radio" name="intrebarea3" value="a"> a) while True:</label>
+    <label><input type="radio" name="intrebarea3" value="b"> b) forever:</label>
+    <label><input type="radio" name="intrebarea3" value="c"> c) for infinit:</label>
+
+    <p><strong>4. Ce face instrucțiunea break?</strong></p>
+    <label><input type="radio" name="intrebarea4" value="a"> a) pornește bucla</label>
+    <label><input type="radio" name="intrebarea4" value="b"> b) oprește bucla</label>
+    <label><input type="radio" name="intrebarea4" value="c"> c) reia bucla de la început</label>
+
+    <br>
+    <button onclick="verificaQuiz()">Verifică răspunsurile</button>
+    <div class="rezultat" id="rezultatQuiz"></div>
+  </div>
+
+  <h2>9. Scrieți și rulați codul</h2>
+  <p>Modificați codul din caseta de mai jos și apăsați butonul. Nu lăsați <code>while True</code> fără <code>break</code> în această casetă.</p>
+  <textarea id="casetaCod"># Afișăm numerele de la 1 la 5
+for numar in range(1, 6):
+    # Afișăm numărul curent
+    print(numar)</textarea>
+  <button onclick="ruleazaCod()">Rulează</button>
+  <div class="iesire" id="iesire"></div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/scratchblocks@3.6.4/build/scratchblocks.min.js"></script>
+<script>
+  // Verificăm răspunsurile din quiz
+  function verificaQuiz() {
+    const raspunsuriCorecte = { intrebarea1: "b", intrebarea2: "b", intrebarea3: "a", intrebarea4: "b" };
+    let numarCorecte = 0;
+    for (const intrebare in raspunsuriCorecte) {
+      const raspunsAles = document.querySelector('input[name="' + intrebare + '"]:checked');
+      if (raspunsAles && raspunsAles.value === raspunsuriCorecte[intrebare]) {
+        numarCorecte = numarCorecte + 1;
+      }
+    }
+    document.getElementById("rezultatQuiz").textContent = "Răspunsuri corecte: " + numarCorecte + " din 4";
+  }
+
+  // Rulăm codul Python din caseta de text cu Skulpt
+  function ruleazaCod() {
+    const codul = document.getElementById("casetaCod").value;
+    const zonaIesire = document.getElementById("iesire");
+    zonaIesire.textContent = "";
+    Sk.configure({
+      // Textul afișat cu print apare în zona de ieșire
+      output: function (text) { zonaIesire.textContent += text; },
+      // Fișierele de bibliotecă necesare pentru import
+      read: function (fisier) {
+        if (Sk.builtinFiles === undefined || Sk.builtinFiles["files"][fisier] === undefined) {
+          throw "Fișierul " + fisier + " nu a fost găsit";
+        }
+        return Sk.builtinFiles["files"][fisier];
+      },
+      python3: true
+    });
+    Sk.misceval.asyncToPromise(function () {
+      return Sk.importMainWithBody("<stdin>", false, codul, true);
+    }).catch(function (eroare) {
+      zonaIesire.textContent += "\nEroare: " + eroare.toString();
+    });
+  }
+
+  // Traducerea în română a blocurilor scratchblocks, inclusiv în pagină
+  scratchblocks.loadLanguages({ ro: {
+    "commands": {
+      "EVENT_WHENFLAGCLICKED": "când se dă click pe @greenFlag",
+      "LOOKS_SAY": "spune %1",
+      "MOTION_MOVESTEPS": "mergi %1 pași",
+      "CONTROL_FOREVER": "la infinit",
+      "CONTROL_IF": "dacă %1 atunci",
+      "CONTROL_ELSE": "altfel",
+      "CONTROL_REPEAT": "repetă %1",
+      "CONTROL_REPEATUNTIL": "repetă până când %1",
+      "DATA_SETVARIABLETO": "setează %1 la %2",
+      "DATA_CHANGEVARIABLEBY": "modifică %1 cu %2",
+      "OPERATORS_RANDOM": "alege aleator între %1 și %2",
+      "OPERATORS_AND": "%1 și %2",
+      "OPERATORS_OR": "%1 sau %2",
+      "OPERATORS_NOT": "nu %1",
+      "OPERATORS_JOIN": "alătură %1 %2",
+      "OPERATORS_LETTEROF": "litera %1 din %2",
+      "OPERATORS_LENGTH": "lungimea lui %1",
+      "OPERATORS_CONTAINS": "%1 conține %2 ?"
+    },
+    "dropdowns": {},
+    "ignorelt": [],
+    "soundEffects": ["înălțimea sunetului", "deplasare la stânga/dreapta"],
+    "microbitWhen": ["mutat", "scuturat", "sărit"],
+    "osis": ["alte scripturi pentru personaj"],
+    "definePrefix": ["defineste"],
+    "defineSuffix": [],
+    "palette": {"Motion": "Mișcare", "Looks": "Aspect", "Sound": "Sunet", "Events": "Evenimente", "Control": "Control", "Sensing": "Detectare", "Operators": "Operatori", "Variables": "Variabile", "My Blocks": "Blocurile mele"},
+    "math": ["modul", "partea întreagă", "rotunjire prin adaos", "radical", "sin", "cos", "tan", "asin", "acos", "atan", "ln", "log", "e ^", "10 ^"],
+    "aliases": {},
+    "name": "Română",
+    "percentTranslated": 100
+  } });
+  scratchblocks.renderMatching("pre.blocks", { style: "scratch3", languages: ["ro", "en"] });
+</script>
+</body>
+</html>

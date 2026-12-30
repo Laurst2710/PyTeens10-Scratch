@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecția 0: Thonny, instalare și utilizare</title>
+<meta name="claude:search" content="Pagină de teorie pentru Lecția 0 din Curs Python 2026. Explică instalarea mediului Thonny, cele trei zone ale ferestrei și meniurile principale: File, Edit, View, Run, Tools și Help. Scrie formal, la persoana a doua plural, și arată primul program.">
+<style>
+  :root {
+    --albastru-inchis: #1d1d1f;
+    --albastru: #3b6ea5;
+    --albastru-deschis: #eef0f7;
+    --text: #1d1d1f;
+    --gri: #6b6b76;
+    --cadru: #d9d9e3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f7f7fb;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .banner {
+    background: #1b4f72;
+    color: #ffffff;
+    padding: 20px 16px;
+  }
+  .banner-interior { max-width: 900px; margin: 0 auto; }
+  .banner small { opacity: 0.85; font-size: 14px; }
+  .banner h1 { margin: 4px 0 0; font-size: 26px; }
+  .pagina { max-width: 900px; margin: 0 auto; padding: 16px 16px 48px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .intro { color: var(--gri); }
+  h2 {
+    color: var(--text);
+    font-size: 20px;
+    margin: 32px 0 12px;
+  }
+  p { margin: 8px 0; }
+  .obiectiv {
+    background: var(--albastru-deschis);
+    border-left: 4px solid var(--albastru);
+    padding: 12px 14px;
+    border-radius: 6px;
+  }
+  ol, ul { padding-left: 22px; }
+  li { margin: 6px 0; }
+  .zone {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 12px 0;
+  }
+  @media (max-width: 720px) { .zone { grid-template-columns: 1fr; } }
+  .zona {
+    border: 1px solid var(--cadru);
+    border-radius: 8px;
+    padding: 12px;
+    background: #ffffff;
+  }
+  .zona h3 { margin: 0 0 6px; font-size: 16px; color: var(--albastru-inchis); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--cadru);
+    vertical-align: top;
+  }
+  th { background: var(--albastru-deschis); color: var(--albastru-inchis); }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    background: var(--albastru-deschis);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  pre {
+    background: #1b2631;
+    color: #f4f6f7;
+    padding: 14px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 15px;
+  }
+  .comentariu { color: #85c1e9; }
+  .sir { color: #a9dfbf; }
+  .notita {
+    background: #fef9e7;
+    border-left: 4px solid #f5b041;
+    padding: 12px 14px;
+    border-radius: 6px;
+    margin: 12px 0;
+  }
+  kbd {
+    font-family: Consolas, "Courier New", monospace;
+    border: 1px solid #aab7b8;
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: 1px 6px;
+    background: #f8f9f9;
+  }
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <div class="banner-interior">
+    <small>PyTeens 10 - Python din Scratch 3.0</small>
+    <h1>Lecția 0: Thonny, instalare și utilizare</h1>
+  </div>
+</div>
+
+<div class="pagina">
+
+  <div class="obiectiv">
+    <p><strong>Obiectivul lecției.</strong> Până la finalul lecției, veți instala Thonny, veți recunoaște zonele ferestrei și veți găsi meniurile principale. Veți rula primul program.</p>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:20px 0;">
+    <div style="text-align:center;">
+
+      <p><strong>Bufi</strong> explică lucrurile noi și arată cum se scrie codul. Îl veți întâlni și în editorul Thonny.</p>
+    </div>
+    <div style="text-align:center;">
+
+      <p><strong>Veve</strong> vă încurajează la exerciții și vă provoacă să rezolvați problemele.</p>
+    </div>
+    <div style="text-align:center;">
+
+      <p><strong>Țepi</strong> caută erorile. Când programul nu merge, Țepi vă arată unde să priviți.</p>
+    </div>
+  </div>
+
+  <h2>1. Ce este Thonny</h2>
+  <p>Thonny este un mediu de programare, adică un program în care scrieți, salvați și rulați programele Python. Este potrivit pentru începători, deoarece afișează clar rezultatele și erorile.</p>
+
+  <h2>2. Instalarea</h2>
+  <ol>
+    <li>Deschideți site-ul oficial <strong>thonny.org</strong> și descărcați programul de instalare pentru sistemul dumneavoastră.</li>
+    <li>Rulați fișierul descărcat și urmați pașii din asistentul de instalare.</li>
+    <li>Pe Windows, programul de instalare de pe thonny.org include de obicei și Python. Nu este nevoie să descărcați Python separat.</li>
+    <li>Porniți Thonny din meniul Start sau din lista de programe.</li>
+  </ol>
+
+  <h2>3. Cele trei zone ale ferestrei</h2>
+  <div class="zone">
+    <div class="zona">
+      <h3>Editorul</h3>
+      <p>Zona mare din partea de sus. Aici scrieți programul.</p>
+    </div>
+    <div class="zona">
+      <h3>Shell-ul</h3>
+      <p>Zona din partea de jos. Aici apar rezultatele și erorile.</p>
+    </div>
+    <div class="zona">
+      <h3>Panoul de variabile</h3>
+      <p>Zona din dreapta. Arată variabilele și valorile lor. Se poate ascunde din meniul <strong>View</strong>.</p>
+    </div>
+  </div>
+
+  <h2>4. Meniurile principale</h2>
+  <table>
+    <tr><th>Meniu</th><th>Ce conține</th><th>Ce folosiți des</th></tr>
+    <tr><td><strong>File</strong></td><td>Fișierele: programul nou, deschiderea și salvarea</td><td>New, Open, Save as</td></tr>
+    <tr><td><strong>Edit</strong></td><td>Editarea textului: copiere, lipire, căutare</td><td>Copy, Paste, Find</td></tr>
+    <tr><td><strong>View</strong></td><td>Ce zone sunt afișate</td><td>Shell, Variables</td></tr>
+    <tr><td><strong>Run</strong></td><td>Pornirea programului</td><td>Run current script (tasta <kbd>F5</kbd>)</td></tr>
+    <tr><td><strong>Device</strong></td><td>Lucrul cu dispozitive externe, de exemplu o placă</td><td>De folosit doar când lucrați cu un dispozitiv</td></tr>
+    <tr><td><strong>Tools</strong></td><td>Setările și instalarea bibliotecilor</td><td>Manage packages, Options</td></tr>
+    <tr><td><strong>Help</strong></td><td>Documentația programului</td><td>About Thonny</td></tr>
+  </table>
+
+  <div class="notita">
+    <p>Meniul <strong>Tools</strong>, opțiunea <strong>Manage packages</strong>, este locul unde se instalează biblioteci externe. Nu aveți nevoie de el în această lecție.</p>
+  </div>
+
+  <h2>5. Primul program</h2>
+  <p>Scrieți în editor exact textul de mai jos. Linia care începe cu <code>#</code> este un comentariu: Python o ignoră.</p>
+<pre><span class="comentariu"># Afișăm un mesaj de bun venit</span>
+print(<span class="sir">"Bună ziua!"</span>)</pre>
+  <ol>
+    <li>Apăsați <kbd>F5</kbd> sau alegeți <strong>Run</strong>, apoi <strong>Run current script</strong>.</li>
+    <li>Verificați în shell-ul din partea de jos: trebuie să apară <code>Bună ziua!</code>.</li>
+    <li>Salvați programul din <strong>File</strong>, apoi <strong>Save as</strong>, cu extensia <code>.py</code>.</li>
+  </ol>
+
+  <div class="notita">
+    <p>Pagina cu exerciții pentru această lecție va fi făcută separat.</p>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecția 2: Intrări și ieșiri</title>
+<meta name="claude:search" content="Pagină de lecție pentru elevi de 10 ani despre intrări și ieșiri în Python. Explică print pentru ieșire și input pentru intrare, compară cu blocurile Scratch «spune» și «întreabă», are o casetă de cod care rulează în browser cu Skulpt și un quiz scurt.">
+<style>
+  .banner { background: #1b4f72; color: #ffffff; padding: 20px 16px; }
+  .banner-interior { max-width: 980px; margin: 0 auto; }
+  .banner small { opacity: 0.85; font-size: 14px; }
+  .banner h1 { margin: 4px 0 0; font-size: 26px; color: #ffffff; }
+  :root {
+    --fundal: #f7f7fb;
+    --text: #1d1d1f;
+    --gri: #6b6b76;
+    --cadru: #d9d9e3;
+    --albastru: #3b6ea5;
+    --albastru-deschis: #eaf2f8;
+    --verde: #2e8b57;
+    --portocaliu: #d9822b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fundal);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .pagina { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 32px 0 12px; }
+  p { margin: 8px 0; }
+  .intro { color: var(--gri); }
+  .doua-coloane {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 720px) { .doua-coloane { grid-template-columns: 1fr; } }
+  .eticheta { font-weight: bold; margin-bottom: 8px; font-size: 15px; }
+  .scratch-cadru {
+    background: #ffffff;
+    border: 1px solid var(--cadru);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  pre.python {
+    background: #1e1e2e;
+    color: #f0f0f5;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 0;
+    overflow-x: auto;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .comentariu { color: #8b949e; }
+  .sir { color: #a6e3a1; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--cadru);
+    vertical-align: top;
+  }
+  th { background: #eef0f7; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    background: #eef0f7;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .atentie {
+    background: #fff4d6;
+    border-left: 4px solid var(--portocaliu);
+    padding: 12px 14px;
+    border-radius: 6px;
+    margin: 12px 0;
+  }
+  .corect {
+    background: #e6f4ea;
+    border-left: 4px solid var(--verde);
+    padding: 12px 14px;
+    border-radius: 6px;
+    margin: 12px 0;
+  }
+  .exercitiu {
+    background: #ffffff;
+    border: 1px solid var(--cadru);
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 12px;
+  }
+  textarea {
+    width: 100%;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 15px;
+    padding: 10px;
+    border: 1px solid var(--cadru);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--text);
+  }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--cadru);
+    background: #ffffff;
+    color: #1d1d1f;
+    cursor: pointer;
+  }
+  button:hover { background: #eef0f7; }
+  .rezultat {
+    margin-top: 12px;
+    font-family: Consolas, "Courier New", monospace;
+    background: #f0f0f5;
+    padding: 10px;
+    border-radius: 6px;
+    min-height: 40px;
+    white-space: pre-wrap;
+    color: #1d1d1f;
+  }
+  .quiz label {
+    display: block;
+    border: 1px solid var(--cadru);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 6px 0;
+    cursor: pointer;
+    background: #ffffff;
+  }
+  .quiz label:hover { background: var(--albastru-deschis); }
+  .quiz input[type="radio"] {
+    transform: scale(1.4);
+    margin-right: 10px;
+    accent-color: var(--albastru);
+  }
+  em { color: var(--gri); }
+</style>
+</head>
+<body>
+<div class="banner">
+  <div class="banner-interior">
+    <small>PyTeens 10 - Python din Scratch 3.0</small>
+    <h1>Lecția 2: Intrări și ieșiri</h1>
+  </div>
+</div>
+<div class="pagina">
+
+
+  <p class="intro">Un program primește date de la utilizator (intrare) și afișează rezultatul (ieșire). În Python, ieșirea se face cu <code>print</code>, iar intrarea se face cu <code>input</code>.</p>
+
+  <h2>1. Ieșirea: <code>print</code></h2>
+  <p><code>print</code> afișează în shell textul sau valoarea scrisă între paranteze. În Scratch, blocul „spune” face același lucru.</p>
+  <div class="doua-coloane">
+    <div>
+      <div class="eticheta">Scratch</div>
+      <div class="scratch-cadru">
+<pre class="blocks">
+spune [Bună ziua!]
+</pre>
+      </div>
+    </div>
+    <div>
+      <div class="eticheta">Python</div>
+<pre class="python">print("Bună ziua!")</pre>
+    </div>
+  </div>
+
+  <h2>2. Intrarea: <code>input</code></h2>
+  <p><code>input</code> afișează un mesaj și așteaptă ca utilizatorul să scrie ceva. Ce scrie utilizatorul este salvat într-o variabilă. În Scratch, blocul „întreabă și așteaptă” și variabila „răspuns” fac același lucru.</p>
+  <div class="doua-coloane">
+    <div>
+      <div class="eticheta">Scratch</div>
+      <div class="scratch-cadru">
+<pre class="blocks">
+întreabă [Cum te numești?] și așteaptă
+spune (răspuns)
+</pre>
+      </div>
+    </div>
+    <div>
+      <div class="eticheta">Python</div>
+<pre class="python"><span class="comentariu"># Textul scris de utilizator se salvează în variabila nume</span>
+nume = input(<span class="sir">"Cum te numești? "</span>)
+print(nume)</pre>
+    </div>
+  </div>
+
+  <div class="atentie">
+    <p><strong>Atenție:</strong> <code>input</code> întoarce întotdeauna text, chiar dacă utilizatorul scrie cifre. Dacă vrem să facem calcule cu el, îl transformăm în număr cu <code>int</code>.</p>
+<pre class="python"><span class="comentariu"># Vârsta este text după input, deci o transformăm în număr cu int</span>
+varsta = int(input(<span class="sir">"Câți ani ai? "</span>))</pre>
+  </div>
+
+  <h2>3. Tabel cu părțile</h2>
+  <table>
+    <tr><th>Funcție</th><th>Ce face</th><th>Exemplu</th></tr>
+    <tr><td><code>print</code></td><td>Afișează ieșirea</td><td><code>print("Bună ziua!")</code></td></tr>
+    <tr><td><code>input</code></td><td>Primește intrarea, ca text</td><td><code>nume = input("Numele: ")</code></td></tr>
+    <tr><td><code>int</code></td><td>Transformă textul în număr</td><td><code>int("12")</code></td></tr>
+  </table>
+
+  <h2>4. Scrieți și rulați codul</h2>
+  <p>Caseta de mai jos rulează programul direct în browser, cu Skulpt. Nu trebuie instalat nimic.</p>
+  <p>Răspunsurile pentru <code>input</code> se scriu în caseta „Date de intrare”, câte unul pe linie, în aceeași ordine în care programul le cere.</p>
+  <p>Dacă vreți să continuați în Thonny, copiați codul și lipiți-l în editorul Thonny. Acolo rulați programul cu butonul Run sau cu tasta F5, iar răspunsurile le scrieți direct în shell.</p>
+  <div class="exercitiu">
+    <div class="eticheta">Cod</div>
+    <textarea id="casetaCod" rows="7"># Citim numele și afișăm un mesaj
+nume = input("Cum te numești? ")
+print("Bună ziua,", nume)</textarea>
+    <div class="eticheta" style="margin-top:12px;">Date de intrare (câte un răspuns pe linie)</div>
+    <textarea id="casetaIntrare" rows="3">Ana</textarea>
+    <p><button onclick="ruleazaCodul()">Rulează</button> <button onclick="copiazaCodul()">Copiază codul</button> <button onclick="revinoLaExemplu()">Revino la exemplu</button></p>
+    <div class="rezultat" id="iesireCod"></div>
+  </div>
+
+  <h2>5. Quiz</h2>
+  <div class="exercitiu quiz">
+    <p class="intro">Alegeți un singur răspuns pentru fiecare întrebare, făcând clic pe variantă.</p>
+
+    <p><strong>1.</strong> Ce face <code>print</code>? <em>(Faceți clic pe varianta corectă.)</em></p>
+    <label><input type="radio" name="intrebarea1" value="a"> citește date de la utilizator</label>
+    <label><input type="radio" name="intrebarea1" value="b"> afișează text pe ecran</label>
+    <label><input type="radio" name="intrebarea1" value="c"> salvează date într-un fișier</label>
+
+    <p><strong>2.</strong> Ce tip de date întoarce <code>input</code>? <em>(Faceți clic pe varianta corectă.)</em></p>
+    <label><input type="radio" name="intrebarea2" value="a"> număr</label>
+    <label><input type="radio" name="intrebarea2" value="b"> text</label>
+    <label><input type="radio" name="intrebarea2" value="c"> listă</label>
+
+    <p><strong>3.</strong> Care linie citește o vârstă ca număr? <em>(Faceți clic pe varianta corectă.)</em></p>
+    <label><input type="radio" name="intrebarea3" value="a"> input(int)</label>
+    <label><input type="radio" name="intrebarea3" value="b"> int(input("Vârsta: "))</label>
+    <label><input type="radio" name="intrebarea3" value="c"> print(int)</label>
+
+    <p><strong>4.</strong> Ce afișează <code>print("Salut", "Ana")</code>? <em>(Faceți clic pe varianta corectă.)</em></p>
+    <label><input type="radio" name="intrebarea4" value="a"> Salut Ana</label>
+    <label><input type="radio" name="intrebarea4" value="b"> SalutAna</label>
+    <label><input type="radio" name="intrebarea4" value="c"> o eroare</label>
+
+    <p><button onclick="verificaQuiz()">Verificați răspunsurile</button></p>
+    <div class="rezultat" id="rezultatQuiz"></div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/scratchblocks@3.6.4/build/scratchblocks.min.js"></script>
+<script>
+  // Traducerea în română a blocurilor Scratch, din scratchblocks 3.6.4
+  scratchblocks.loadLanguages({ ro: {
+    "commands": {
+      "EVENT_WHENFLAGCLICKED": "când se dă click pe @greenFlag",
+      "LOOKS_SAYFORSECS": "spune %1 pentru %2 secunde",
+      "LOOKS_SAY": "spune %1",
+      "MOTION_MOVESTEPS": "mergi %1 pași",
+      "CONTROL_FOREVER": "la infinit",
+      "CONTROL_IF": "dacă %1 atunci",
+      "CONTROL_ELSE": "altfel",
+      "CONTROL_REPEAT": "repetă %1",
+      "CONTROL_REPEATUNTIL": "repetă până când %1",
+      "DATA_SETVARIABLETO": "setează %1 la %2",
+      "DATA_CHANGEVARIABLEBY": "modifică %1 cu %2",
+      "SENSING_ASKANDWAIT": "întreabă %1 și așteaptă",
+      "SENSING_ANSWER": "răspuns"
+    },
+    "dropdowns": {},
+    "ignorelt": [],
+    "soundEffects": ["înălțimea sunetului", "deplasare la stânga/dreapta"],
+    "microbitWhen": ["mutat", "scuturat", "sărit"],
+    "osis": ["alte scripturi pentru personaj"],
+    "definePrefix": ["definestește"],
+    "defineSuffix": [],
+    "palette": {"Motion": "Mișcare", "Looks": "Aspect", "Sound": "Sunet", "Events": "Evenimente", "Control": "Control", "Sensing": "Detectare", "Operators": "Operatori", "Variables": "Variabile", "My Blocks": "Blocurile mele"},
+    "math": ["modul", "parțea întreagă", "rotunjire prin adaos", "radical", "sin", "cos", "tan", "asin", "acos", "atan", "ln", "log", "e ^", "10 ^"],
+    "aliases": {"când se face click pe stegulețul verde": "EVENT_WHENFLAGCLICKED"},
+    "name": "Română",
+    "percentTranslated": 100
+  } });
+  scratchblocks.renderMatching("pre.blocks", { style: "scratch3", languages: ["ro", "en"] });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+<script>
+  // Textul de la care pornim, ca să putem reveni la el
+  var exempluCodInitial = '# Citim numele și afișăm un mesaj\nnume = input("Cum te numești? ")\nprint("Bună ziua,", nume)';
+  var exempluIntrareInitial = "Ana";
+  // Textul afișat de program, rând cu rând
+  var textIesireCod = [];
+
+  // Primește o bucată de text de la program și o adaugă la rezultat
+  function scrieIesireCod(bucataText) {
+    textIesireCod.push(bucataText);
+  }
+
+  // Citește modulele standard Python, în forma pe care o înțelege Skulpt
+  function citesteFisierCod(numeFisier) {
+    if (Sk.builtinFiles === undefined || Sk.builtinFiles["files"][numeFisier] === undefined) {
+      throw new Error("Lipsește modulul " + numeFisier);
+    }
+    return Sk.builtinFiles["files"][numeFisier];
+  }
+
+  // Rulează codul din caseta de cod și afișează rezultatul sau eroarea
+  function ruleazaCodul() {
+    var codScris = document.getElementById("casetaCod").value;
+    var casetaIesire = document.getElementById("iesireCod");
+    // Răspunsurile pentru input, în ordinea în care sunt cerute
+    var randuriIntrare = document.getElementById("casetaIntrare").value.split("\n");
+    textIesireCod = [];
+    Sk.configure({
+      output: scrieIesireCod,
+      read: citesteFisierCod,
+      inputfun: function (mesajIntrare) {
+        // Dacă nu mai există răspunsuri, returnăm un șir gol
+        if (randuriIntrare.length === 0) {
+          return "";
+        }
+        return randuriIntrare.shift();
+      },
+      inputfunTakesPrompt: true,
+      python3: true
+    });
+    Sk.misceval.asyncToPromise(function () {
+      return Sk.importMainWithBody("<stdin>", false, codScris, true);
+    }).then(function () {
+      casetaIesire.textContent = textIesireCod.join("");
+    }).catch(function (eroareCod) {
+      casetaIesire.textContent = "Eroare: " + eroareCod.toString();
+    });
+  }
+
+  // Copiază codul din casetă în clipboard, ca elevul să-l lipească în Thonny
+  function copiazaCodul() {
+    var codDeCopiat = document.getElementById("casetaCod").value;
+    var mesajCopiere = document.getElementById("iesireCod");
+    navigator.clipboard.writeText(codDeCopiat).then(function () {
+      mesajCopiere.textContent = "Codul a fost copiat. Lipiți-l în Thonny.";
+    }).catch(function () {
+      mesajCopiere.textContent = "Nu s-a putut copia automat. Selectați textul din casetă și copiați-l manual.";
+    });
+  }
+
+  // Revine la exemplul inițial
+  function revinoLaExemplu() {
+    document.getElementById("casetaCod").value = exempluCodInitial;
+    document.getElementById("casetaIntrare").value = exempluIntrareInitial;
+    document.getElementById("iesireCod").textContent = "";
+  }
+
+  // Verifică răspunsurile din quiz și numără câte sunt corecte
+  function verificaQuiz() {
+    var raspunsuriCorecte = { intrebarea1: "b", intrebarea2: "b", intrebarea3: "b", intrebarea4: "a" };
+    var numarCorecte = 0;
+    for (var numeIntrebare in raspunsuriCorecte) {
+      var raspunsSelectat = document.querySelector('input[name="' + numeIntrebare + '"]:checked');
+      if (raspunsSelectat && raspunsSelectat.value === raspunsuriCorecte[numeIntrebare]) {
+        numarCorecte = numarCorecte + 1;
+      }
+    }
+    document.getElementById("rezultatQuiz").textContent = "Ați răspuns corect la " + numarCorecte + " din 4 întrebări.";
+  }
+</script>
+</body>
+</html>

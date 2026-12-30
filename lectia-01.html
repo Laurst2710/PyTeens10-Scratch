@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecția 1: Structura unui program</title>
+<meta name="claude:search" content="Pagină de lecție pentru elevi de 10 ani, care arată structura unui program Python alături de blocurile Scratch echivalente. Elevul citește părțile unui program, compară cele două forme și încearcă o modificare. Se mai numește lecție de sintaxă Python pentru începători.">
+<style>
+  .banner { background: #1b4f72; color: #ffffff; padding: 20px 16px; }
+  .banner-interior { max-width: 980px; margin: 0 auto; }
+  .banner small { opacity: 0.85; font-size: 14px; }
+  .banner h1 { margin: 4px 0 0; font-size: 26px; color: #ffffff; }
+  :root {
+    --fundal: #f7f7fb;
+    --text: #1d1d1f;
+    --gri: #6b6b76;
+    --cadru: #d9d9e3;
+    --albastru: #3b6ea5;
+    --verde: #2e8b57;
+    --galben: #e6a700;
+    --mov: #7a4fd1;
+    --portocaliu: #d9822b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fundal);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .pagina { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 32px 0 12px; }
+  p { margin: 8px 0; }
+  .intro { color: var(--gri); }
+  .doua-coloane {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 720px) {
+    .doua-coloane { grid-template-columns: 1fr; }
+  }
+  .eticheta {
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 15px;
+  }
+  .scratch {
+    background: #ffffff;
+    border: 1px solid var(--cadru);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .bloc {
+    display: inline-block;
+    color: #ffffff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin: 4px 0;
+    font-size: 15px;
+  }
+  .bloc-eveniment { background: var(--galben); color: #1d1d1f; border-radius: 14px 14px 8px 8px; }
+  .bloc-aspect { background: var(--mov); }
+  .bloc-miscare { background: var(--albastru); }
+  .python {
+    background: #1e1e2e;
+    color: #f0f0f5;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 0;
+    overflow-x: auto;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .comentariu { color: #8b949e; }
+  .sir { color: #a6e3a1; }
+  .card-colorat {
+    background: #e8f0fb;
+    border-left: 4px solid var(--albastru);
+    color: var(--text);
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin: 12px 0;
+  }
+  .atentie {
+    background: #fff4d6;
+    border-left: 4px solid var(--portocaliu);
+    padding: 12px 14px;
+    border-radius: 6px;
+    margin: 12px 0;
+  }
+  .corect {
+    background: #e6f4ea;
+    border-left: 4px solid var(--verde);
+    padding: 12px 14px;
+    border-radius: 6px;
+    margin: 12px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--cadru);
+    vertical-align: top;
+  }
+  th { background: #eef0f7; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    background: #eef0f7;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .exercitiu {
+    background: #ffffff;
+    border: 1px solid var(--cadru);
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 12px;
+  }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--cadru);
+    background: #ffffff;
+    cursor: pointer;
+  }
+  button { color: #1d1d1f !important; }
+  /* Variantele de răspuns din quiz: cadru vizibil, clic pe tot rândul, cerc mai mare */
+  .quiz label {
+    display: block;
+    border: 1px solid var(--cadru);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 6px 0;
+    cursor: pointer;
+    background: #ffffff;
+  }
+  .quiz label:hover { background: var(--albastru-deschis); }
+  .quiz input[type="radio"] {
+    transform: scale(1.4);
+    margin-right: 10px;
+    accent-color: var(--albastru);
+  }
+  button:hover { background: #eef0f7; }
+  .rezultat {
+    margin-top: 12px;
+    font-family: Consolas, "Courier New", monospace;
+    background: #f0f0f5;
+    padding: 10px;
+    border-radius: 6px;
+    min-height: 40px;
+    white-space: pre-wrap;
+  }
+  /* Textul comentariilor Scratch trebuie să fie negru pe fundalul galben */
+  .sb3-comment-label, .sb-comment-label, .sb3-comment-label text, .sb-comment-label text {
+    fill: #000000 !important;
+    color: #000000 !important;
+  }
+</style>
+</head>
+<body>
+<div class="banner">
+  <div class="banner-interior">
+    <small>PyTeens 10 - Python din Scratch 3.0</small>
+    <h1>Lecția 1: Structura unui program</h1>
+  </div>
+</div>
+<div class="pagina">
+
+
+  <div class="card-colorat">Un program Python este un text scris într-un fișier. Computerul citește textul de sus în jos și execută fiecare linie în ordinea în care este scrisă. Programul se pornește cu butonul Run din editor, iar computerul execută liniile de sus în jos. Contează forma exactă a fiecărei linii.</div>
+
+  <div style="display:grid; grid-template-columns:repeat(2,25%); justify-content:start; gap:12px; margin:20px 0;">
+    <div style="text-align:center;">
+
+    </div>
+    <div style="text-align:center;">
+
+    </div>
+  </div>
+
+  <h2>1. Părțile componente</h2>
+  <div class="doua-coloane">
+    <div>
+      <div class="eticheta">Scratch: blocurile</div>
+      <div class="scratch">
+<pre class="blocks">
+când se dă click pe @greenFlag
+spune [Salut!] pentru (2) secunde // Acesta este un comentariu. Scratch îl ignoră.
+spune [Pa!]
+</pre>
+      </div>
+    </div>
+    <div>
+      <div class="eticheta">Python: textul</div>
+<pre class="python"><span class="comentariu"># Acesta este un comentariu. Python îl ignoră.</span>
+print(<span class="sir">"Salut!"</span>)
+print(<span class="sir">"Pa!"</span>)</pre>
+    </div>
+  </div>
+
+  <p>Butonul Run din editor (de exemplu în Thonny) pornește programul, ca steagul verde din Scratch. Programul pornește de la prima linie și merge în jos. Cuvintele cheie, cum sunt <code>print</code>, <code>if</code> și <code>for</code>, sunt în engleză și se scriu exact așa.</p>
+
+  <table>
+    <tr><th>Parte</th><th>Ce face</th><th>Exemplu</th></tr>
+    <tr><td>Comentariu</td><td>Explică textul pentru om. Începe cu <code>#</code> și Python nu-l execută.</td><td><code># Afișăm salutul</code></td></tr>
+    <tr><td>Instrucțiune</td><td>O linie care face ceva. Se execută în ordinea în care este scrisă.</td><td><code>print("Salut!")</code></td></tr>
+    <tr><td>Text între ghilimele</td><td>Șirul de caractere. Trebuie să înceapă și să se termine cu același tip de ghilimele.</td><td><code>"Salut!"</code></td></tr>
+  </table>
+
+  <h2>2. Sintaxa: forma exactă</h2>
+  <p>Computerul nu înțelege ce vrem să spunem, ci doar ce scriem. Fiecare caracter contează.</p>
+
+  <div class="doua-coloane">
+    <div>
+      <div class="eticheta">Greșit</div>
+<pre class="python">print("Salut!)</pre>
+      <div class="atentie">Lipsește ghilimeaua de final. Python afișează o eroare de sintaxă și nu rulează nimic.</div>
+    </div>
+    <div>
+      <div class="eticheta">Corect</div>
+<pre class="python">print("Salut!")</pre>
+      <div class="corect">Ghilimele pe ambele părți, paranteze deschise și închise.</div>
+    </div>
+  </div>
+
+  <h2>3. Indentarea</h2>
+  <p>Spațiile de la începutul liniei contează. Un bloc de instrucțiuni care aparține altei linii se scrie mai la dreapta, cu 4 spații. Exemplul de mai jos arată forma, fără să folosim încă decizii sau repetări, care vin în lecțiile următoare.</p>
+<pre class="python"><span class="comentariu"># Linia de mai jos nu are spații în față: se execută la nivelul principal</span>
+print(<span class="sir">"Începe programul"</span>)
+    <span class="comentariu"># Această linie are 4 spații în față: aparține blocului de deasupra</span>
+print(<span class="sir">"Sunt în bloc"</span>)</pre>
+
+  <h2>4. Ce are echivalent în Python</h2>
+  <p>Majoritatea comenzilor fundamentale din Scratch au un echivalent direct în Python: afișarea, citirea de la tastatură, variabilele, listele, deciziile și repetările. Excepțiile sunt comenzile care controlează personajul și fundalul, cum sunt mișcarea, costumele și decorul. Python de bază nu le are. Pentru ele se folosesc module: <code>turtle</code> vine odată cu Python, iar <code>pygame</code> se instalează separat. Pornirea programului cu steagul verde nu are echivalent: în Python se folosește butonul Run.</p>
+
+  <h2>5. Exercițiu</h2>
+  <div class="exercitiu">
+    <p>Textul de mai jos este un program scris corect. Schimbați textul din ghilimele și apăsați butonul ca să vedeți rezultatul.</p>
+    <pre class="python" id="codExercitiu">print("Salut!")
+print("Pa!")</pre>
+    <p>Rezultatul de mai jos este cel pe care l-ar afișa programul:</p>
+    <div class="rezultat" id="rezultatExercitiu">Salut!
+Pa!</div>
+    <p><button onclick="schimbaTextul()">Schimbă textul în „Bună, prieteni!”</button>
+       <button onclick="reseteaza()">Resetează</button></p>
+  </div>
+
+  <h2>6. Quiz</h2>
+  <div class="exercitiu quiz">
+    <p class="intro">Alegeți un singur răspuns pentru fiecare întrebare, făcând clic pe variantă.</p>
+    <p><strong>1.</strong> Ce simbol începe un comentariu în Python? <em>(Faceți clic pe varianta corectă.)</em></p>
+    <label><input type="radio" name="intrebarea1" value="a"> //</label><br>
+    <label><input type="radio" name="intrebarea1" value="b"> #</label><br>
+    <label><input type="radio" name="intrebarea1" value="c"> --</label>
+
+    <p><strong>2.</strong> Care linie este scrisă corect? <em>(Faceți clic pe varianta corectă.)</em></p>
+    <label><input type="radio" name="intrebarea2" value="a"> print("Salut!)</label><br>
+    <label><input type="radio" name="intrebarea2" value="b"> print("Salut!")</label><br>
+    <label><input type="radio" name="intrebarea2" value="c"> print "Salut!"</label>
+
+    <p><strong>3.</strong> Ce are rolul steagului verde din Scratch în Python? <em>(Faceți clic pe varianta corectă.)</em></p>
+    <label><input type="radio" name="intrebarea3" value="a"> butonul Run</label><br>
+    <label><input type="radio" name="intrebarea3" value="b"> comanda print</label><br>
+    <label><input type="radio" name="intrebarea3" value="c"> nimic, nu are echivalent</label>
+
+    <p><strong>4.</strong> Care cuvânt cheie este în engleză și se scrie așa în Python? <em>(Faceți clic pe varianta corectă.)</em></p>
+    <label><input type="radio" name="intrebarea4" value="a"> afișează</label><br>
+    <label><input type="radio" name="intrebarea4" value="b"> print</label><br>
+    <label><input type="radio" name="intrebarea4" value="c"> spune</label>
+
+    <p><button onclick="verificaQuiz()">Verifică răspunsurile</button></p>
+    <div class="rezultat" id="rezultatQuiz"></div>
+  </div>
+
+  <h2>7. Scrieți și rulați codul</h2>
+  <p>Skulpt este un interpretor Python care rulează direct în browser. Nu trebuie instalat nimic: scrieți programul în caseta de mai jos, apoi apăsați <strong>Rulează</strong>. Rezultatul apare sub casetă.</p>
+  <p>Dacă vreți să continuați în Thonny, copiați textul din casetă și lipiți-l în editorul Thonny. Acolo rulați programul cu butonul Run sau cu tasta F5.</p>
+  <p>Skulpt nu are toate bibliotecile Python. Pentru biblioteci externe folosiți Thonny.</p>
+  <div class="exercitiu">
+    <textarea id="casetaCod" rows="7" style="width:100%;font-family:Consolas,'Courier New',monospace;font-size:15px;padding:10px;border:1px solid var(--cadru);border-radius:8px;"># Scrieți aici programul
+print("Bună ziua!")</textarea>
+    <p><button onclick="ruleazaCodul()">Rulează</button> <button onclick="revinoLaExemplu()">Revino la exemplu</button> <button onclick="copiazaCodul()">Copiază codul</button></p>
+    <div class="rezultat" id="iesireCod"></div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+  <script>
+    // Textul de la care pornim, ca să putem reveni la el
+    var exempluInitial = '# Scrieți aici programul\nprint("Bună ziua!")';
+    // Reține textul afișat de program, rând cu rând
+    var textIesireCod = [];
+
+    // Primește o bucată de text de la program și o adaugă la rezultat
+    function scrieIesireCod(bucataText) {
+      textIesireCod.push(bucataText);
+    }
+
+    // Citește modulele standard Python, într-o formă pe care o înțeleg Skulpt
+    function citesteFisierCod(numeFisier) {
+      if (Sk.builtinFiles === undefined || Sk.builtinFiles["files"][numeFisier] === undefined) {
+        throw new Error("Lipsește modulul " + numeFisier);
+      }
+      return Sk.builtinFiles["files"][numeFisier];
+    }
+
+    // Rulează codul scris în casetă și afișează rezultatul sau eroarea
+    function ruleazaCodul() {
+      var codScris = document.getElementById("casetaCod").value;
+      var casetaIesire = document.getElementById("iesireCod");
+      textIesireCod = [];
+      Sk.configure({
+        output: scrieIesireCod,
+        read: citesteFisierCod,
+        python3: true
+      });
+      Sk.misceval.asyncToPromise(function () {
+        return Sk.importMainWithBody("<stdin>", false, codScris, true);
+      }).then(function () {
+        casetaIesire.textContent = textIesireCod.join("");
+      }).catch(function (eroareCod) {
+        casetaIesire.textContent = "Eroare: " + eroareCod.toString();
+      });
+    }
+
+    // Copiază textul din casetă în clipboard, ca elevul să-l lipească în Thonny
+    function copiazaCodul() {
+      var codDeCopiat = document.getElementById("casetaCod").value;
+      var mesajCopiere = document.getElementById("iesireCod");
+      navigator.clipboard.writeText(codDeCopiat).then(function () {
+        mesajCopiere.textContent = "Codul a fost copiat. Lipiți-l în Thonny.";
+      }).catch(function () {
+        mesajCopiere.textContent = "Nu s-a putut copia automat. Selectați textul din casetă și copiați-l manual.";
+      });
+    }
+
+    // Pune în casetă exemplul inițial
+    function revinoLaExemplu() {
+      document.getElementById("casetaCod").value = exempluInitial;
+      document.getElementById("iesireCod").textContent = "";
+    }
+  </script>
+
+<script>
+  // Verifică răspunsurile selectate și numără câte sunt corecte
+  function verificaQuiz() {
+    var raspunsuriCorecte = { intrebarea1: "b", intrebarea2: "b", intrebarea3: "a", intrebarea4: "b" };
+    var numarCorecte = 0;
+    for (var numeIntrebare in raspunsuriCorecte) {
+      var raspunsSelectat = document.querySelector('input[name="' + numeIntrebare + '"]:checked');
+      if (raspunsSelectat && raspunsSelectat.value === raspunsuriCorecte[numeIntrebare]) {
+        numarCorecte = numarCorecte + 1;
+      }
+    }
+    document.getElementById("rezultatQuiz").textContent = "Ați răspuns corect la " + numarCorecte + " din 4 întrebări.";
+  }
+</script>
+
+</div>
+
+<script>
+  // Textul original al exercițiului, ca să putem reveni la el
+  const textOriginal = "Salut!\nPa!";
+
+  // Înlocuiește primul text din ghilimele cu un text nou
+  function schimbaTextul() {
+    const elementCod = document.getElementById("codExercitiu");
+    const elementRezultat = document.getElementById("rezultatExercitiu");
+    elementCod.textContent = 'print("Bună, prieteni!")\nprint("Pa!")';
+    elementRezultat.textContent = "Bună, prieteni!\nPa!";
+  }
+
+  // Revine la programul original
+  function reseteaza() {
+    const elementCod = document.getElementById("codExercitiu");
+    const elementRezultat = document.getElementById("rezultatExercitiu");
+    elementCod.textContent = 'print("Salut!")\nprint("Pa!")';
+    elementRezultat.textContent = textOriginal;
+  }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/scratchblocks@3.6.4/build/scratchblocks.min.js"></script>
+<script>
+  // Desenează blocurile Scratch din paginile <pre class="blocks"> în stilul Scratch 3
+  // Traducerea în română a blocurilor, din scratchblocks 3.6.4 (fișierul ro.json, inclus în pagină)
+  scratchblocks.loadLanguages({ ro: {
+    "commands": {
+      "EVENT_WHENFLAGCLICKED": "când se dă click pe @greenFlag",
+      "LOOKS_SAYFORSECS": "spune %1 pentru %2 secunde",
+      "LOOKS_SAY": "spune %1",
+      "MOTION_MOVESTEPS": "mergi %1 pași",
+      "CONTROL_FOREVER": "la infinit",
+      "CONTROL_IF": "dacă %1 atunci",
+      "CONTROL_ELSE": "altfel",
+      "CONTROL_REPEAT": "repetă %1",
+      "CONTROL_REPEATUNTIL": "repetă până când %1",
+      "DATA_SETVARIABLETO": "setează %1 la %2",
+      "DATA_CHANGEVARIABLEBY": "modifică %1 cu %2",
+      "SENSING_ASKANDWAIT": "întreabă %1 și așteaptă"
+    },
+    "dropdowns": {},
+    "ignorelt": [],
+    "soundEffects": ["înălțimea sunetului", "deplasare la stânga/dreapta"],
+    "microbitWhen": ["mutat", "scuturat", "sărit"],
+    "osis": ["alte scripturi pentru personaj"],
+    "definePrefix": ["defineste"],
+    "defineSuffix": [],
+    "palette": {"Motion": "Mișcare", "Looks": "Aspect", "Sound": "Sunet", "Events": "Evenimente", "Control": "Control", "Sensing": "Detectare", "Operators": "Operatori", "Variables": "Variabile", "My Blocks": "Blocurile mele"},
+    "math": ["modul", "parțea întreagă", "rotunjire prin adaos", "radical", "sin", "cos", "tan", "asin", "acos", "atan", "ln", "log", "e ^", "10 ^"],
+    "aliases": {"când se face click pe stegulețul verde": "EVENT_WHENFLAGCLICKED"},
+    "name": "Română",
+    "percentTranslated": 100
+  } });
+  scratchblocks.renderMatching("pre.blocks", { style: "scratch3", languages: ["ro", "en"] });
+</script>
+</body>
+</html>

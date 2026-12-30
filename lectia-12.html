@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecția 12: Exerciții cu Turtle</title>
+<style>
+  :root { --albastru: #1b4f72; --cadru: #c9d6df; --gri: #5d6d7e; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f7f7fb; color: #000; margin: 0; line-height: 1.55; }
+  .banner { background: #1b4f72; color: #ffffff; padding: 14px 24px; font-size: 18px; font-weight: bold; }
+  .pagina { max-width: 980px; margin: 0 auto; padding: 24px; }
+  h1 { color: #000; font-size: 28px; margin-top: 8px; }
+  h2 { color: #000; font-size: 20px; margin-top: 32px; border-bottom: 2px solid var(--albastru); padding-bottom: 4px; }
+  .card-colorat { background: #eaf2f8; border-left: 6px solid var(--albastru); border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
+  .atentie { background: #fdf2e9; border-left: 6px solid #d35400; border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
+  code { background: #eef1f4; padding: 1px 5px; border-radius: 4px; font-family: Consolas, monospace; }
+  pre.python { background: #ffffff; border: 1px solid var(--cadru); border-radius: 10px; padding: 14px; font-family: Consolas, monospace; font-size: 15px; white-space: pre-wrap; margin: 0; min-height: 40px; }
+  .doua-coloane { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; margin: 12px 0; }
+  @media (max-width: 720px) { .doua-coloane { grid-template-columns: 1fr; } }
+  .eticheta { font-weight: bold; margin-bottom: 8px; font-size: 15px; }
+  .scratch { background: #ffffff; border: 1px solid var(--cadru); border-radius: 10px; padding: 16px; }
+  .exercitiu { background: #ffffff; border: 1px solid var(--cadru); border-radius: 10px; padding: 16px; margin: 18px 0; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--albastru); font-weight: bold; }
+  button { background: var(--albastru); color: #ffffff; border: none; border-radius: 8px; padding: 10px 18px; font-size: 15px; cursor: pointer; margin: 6px 0; }
+  button:hover { opacity: 0.9; }
+  textarea { width: 100%; min-height: 120px; font-family: Consolas, monospace; font-size: 15px; border: 1px solid var(--cadru); border-radius: 8px; padding: 10px; box-sizing: border-box; background: #ffffff; }
+  .iesire { background: #1e1e1e; color: #e6e6e6; font-family: Consolas, monospace; font-size: 15px; border-radius: 8px; padding: 12px; min-height: 40px; white-space: pre-wrap; margin-top: 6px; }
+  .desen { border: 1px solid var(--cadru); border-radius: 8px; background: #ffffff; min-height: 300px; margin-top: 8px; overflow: hidden; }
+</style>
+</head>
+<body>
+
+<div class="banner">PyTeens 10 - Python din Scratch 3.0</div>
+
+<div class="pagina">
+
+
+  <h1>Lecția 12: Exerciții cu Turtle</h1>
+
+  <div class="card-colorat">
+    <p>În lecția 11 ați văzut echivalentele blocurilor de stilou din Scratch în modulul <code>turtle</code>. În această lecție desenați șase figuri. Pentru fiecare exercițiu, în stânga aveți blocurile Scratch, iar în dreapta scrieți codul Python. Apăsați „Rulează” ca să vedeți desenul sub casetă. Răspunsul este ascuns sub exercițiu.</p>
+  </div>
+
+  <div class="atentie">
+    <p>Desenul apare în fereastra de sub casetă, cu dimensiunea de 400 pe 300 de pixeli. Dacă mutați broscuța mult în afara ferestrei, linia nu se mai vede.</p>
+  </div>
+
+  <h2>1. Figuri geometrice</h2>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 12.1.</strong> Desenați un pătrat albastru cu latura de 100 de pași.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+când se dă click pe @greenFlag
+setează culoarea stiloului la (50)
+repetă (4)
+  mergi (100) pași
+  întoarce ↻ (90) grade
+end
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <textarea placeholder="Scrieți codul Python aici"></textarea>
+        <button onclick="ruleazaExercitiu(this)">Rulează</button>
+        <div class="desen" id="desen12-1"></div>
+        <div class="iesire"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Importăm clasa Turtle
+from turtle import Turtle
+# Creăm obiectul turtle
+turtle = Turtle()
+# Alegem culoarea albastră
+turtle.pencolor("blue")
+# Desenăm cele patru laturi ale pătratului
+for latura in range(4):
+    turtle.forward(100)
+    turtle.right(90)</pre>
+    </details>
+  </div>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 12.2.</strong> Desenați un hexagon, adică o figură cu 6 laturi egale de 60 de pași.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+când se dă click pe @greenFlag
+repetă (6)
+  mergi (60) pași
+  întoarce ↻ (60) grade
+end
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <textarea placeholder="Scrieți codul Python aici"></textarea>
+        <button onclick="ruleazaExercitiu(this)">Rulează</button>
+        <div class="desen" id="desen12-2"></div>
+        <div class="iesire"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Importăm clasa Turtle
+from turtle import Turtle
+# Creăm obiectul turtle
+turtle = Turtle()
+# Hexagonul are 6 laturi, iar la fiecare colț obiectul se întoarce cu 60 de grade
+for latura in range(6):
+    turtle.forward(60)
+    turtle.right(60)</pre>
+    </details>
+  </div>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 12.3.</strong> Desenați un cerc aproximat: 36 de pași scurți de 5 unități, cu o întoarcere de 10 grade după fiecare pas.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+când se dă click pe @greenFlag
+repetă (36)
+  mergi (5) pași
+  întoarce ↻ (10) grade
+end
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <textarea placeholder="Scrieți codul Python aici"></textarea>
+        <button onclick="ruleazaExercitiu(this)">Rulează</button>
+        <div class="desen" id="desen12-3"></div>
+        <div class="iesire"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Importăm clasa Turtle
+from turtle import Turtle
+# Creăm obiectul turtle
+turtle = Turtle()
+# 36 de pași de 10 grade fac 360 de grade, adică un cerc complet
+for pas in range(36):
+    turtle.forward(5)
+    turtle.right(10)</pre>
+    </details>
+  </div>
+
+  <h2>2. Figuri cu unghiuri diferite</h2>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 12.4.</strong> Desenați o stea cu 5 vârfuri, cu latura de 100 de pași. Fiecare întoarcere are 144 de grade.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+când se dă click pe @greenFlag
+repetă (5)
+  mergi (100) pași
+  întoarce ↻ (144) grade
+end
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <textarea placeholder="Scrieți codul Python aici"></textarea>
+        <button onclick="ruleazaExercitiu(this)">Rulează</button>
+        <div class="desen" id="desen12-4"></div>
+        <div class="iesire"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Importăm clasa Turtle
+from turtle import Turtle
+# Creăm obiectul turtle
+turtle = Turtle()
+# Steaua are 5 vârfuri, iar la fiecare vârf obiectul se întoarce cu 144 de grade
+for varf in range(5):
+    turtle.forward(100)
+    turtle.right(144)</pre>
+    </details>
+  </div>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 12.5.</strong> Desenați două pătrate cu latura de 50 de pași, separate printr-un salt cu stiloul sus. Primul pătrat începe din punctul de start, iar al doilea se desenează după un salt de 150 de pași.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+când se dă click pe @greenFlag
+repetă (4)
+  mergi (50) pași
+  întoarce ↻ (90) grade
+end
+stilou sus
+mergi (150) pași
+stilou jos
+repetă (4)
+  mergi (50) pași
+  întoarce ↻ (90) grade
+end
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <textarea placeholder="Scrieți codul Python aici"></textarea>
+        <button onclick="ruleazaExercitiu(this)">Rulează</button>
+        <div class="desen" id="desen12-5"></div>
+        <div class="iesire"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Importăm clasa Turtle
+from turtle import Turtle
+# Creăm obiectul turtle
+turtle = Turtle()
+# Primul pătrat, din punctul de start
+for latura in range(4):
+    turtle.forward(50)
+    turtle.right(90)
+# Ridicăm stiloul și ne mutăm la dreapta
+turtle.penup()
+turtle.forward(150)
+# Coborâm stiloul și desenăm al doilea pătrat
+turtle.pendown()
+for latura in range(4):
+    turtle.forward(50)
+    turtle.right(90)</pre>
+    </details>
+  </div>
+
+  <h2>3. Figuri cu lungime variabilă</h2>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 12.6.</strong> Desenați o spirală. Pornind de la lungimea 3, mergeți înainte, întoarceți-vă cu 90 de grade și măriți lungimea cu 3, de 40 de ori.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+când se dă click pe @greenFlag
+setează [lungime v] la (3)
+repetă (40)
+  mergi (lungime v) pași
+  întoarce ↻ (90) grade
+  modifică [lungime v] cu (3)
+end
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <textarea placeholder="Scrieți codul Python aici"></textarea>
+        <button onclick="ruleazaExercitiu(this)">Rulează</button>
+        <div class="desen" id="desen12-6"></div>
+        <div class="iesire"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Importăm clasa Turtle
+from turtle import Turtle
+# Creăm obiectul turtle
+turtle = Turtle()
+# Lungimea de pornire a primei laturi
+lungime = 3
+# Repetăm de 40 de ori
+for pas in range(40):
+    turtle.forward(lungime)
+    turtle.right(90)
+    # Mărim lungimea pentru următoarea latură
+    lungime = lungime + 3</pre>
+    </details>
+  </div>
+
+  <h2>4. Scrieți și rulați codul</h2>
+  <p>Modificați codul din caseta de mai jos și apăsați butonul. Încercați să schimbați numărul de laturi sau culoarea.</p>
+  <textarea id="casetaCod"># Importăm clasa Turtle
+from turtle import Turtle
+# Creăm obiectul turtle
+turtle = Turtle()
+# Alegem culoarea verde
+turtle.pencolor("green")
+# Desenăm un hexagon
+for latura in range(6):
+    turtle.forward(60)
+    turtle.right(60)</textarea>
+  <button onclick="ruleazaCod()">Rulează</button>
+  <div class="desen" id="desenFinal"></div>
+  <div class="iesire" id="iesire"></div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/scratchblocks@3.6.4/build/scratchblocks.min.js"></script>
+<script>
+  // Rulăm codul Python cu Skulpt. Desenul se face în zona indicată prin identificatorul ei.
+  function executaPython(codul, zonaIesire, zonaDesen) {
+    zonaIesire.textContent = "";
+    Sk.configure({
+      // Textul afișat cu print apare în zona de ieșire
+      output: function (text) { zonaIesire.textContent += text; },
+      // Fișierele de bibliotecă necesare pentru import
+      read: function (fisier) {
+        if (Sk.builtinFiles === undefined || Sk.builtinFiles["files"][fisier] === undefined) {
+          throw "Fișierul " + fisier + " nu a fost găsit";
+        }
+        return Sk.builtinFiles["files"][fisier];
+      },
+      python3: true
+    });
+    if (zonaDesen) {
+      zonaDesen.innerHTML = "";
+      Sk.TurtleGraphics = { target: zonaDesen.id, width: 400, height: 300 };
+    }
+    Sk.misceval.asyncToPromise(function () {
+      return Sk.importMainWithBody("<stdin>", false, codul, true);
+    }).catch(function (eroare) {
+      zonaIesire.textContent += "\nEroare: " + eroare.toString();
+    });
+  }
+
+  // Butonul de la caseta finală
+  function ruleazaCod() {
+    executaPython(document.getElementById("casetaCod").value, document.getElementById("iesire"), document.getElementById("desenFinal"));
+  }
+
+  // Butonul de la fiecare exercițiu: caseta, desenul și ieșirea sunt în aceeași coloană
+  function ruleazaExercitiu(buton) {
+    const coloana = buton.parentElement;
+    executaPython(coloana.querySelector("textarea").value, coloana.querySelector(".iesire"), coloana.querySelector(".desen"));
+  }
+
+  // Traducerea în română a blocurilor scratchblocks
+  scratchblocks.loadLanguages({ ro: {
+    "commands": {
+      "LOOKS_SAY": "spune %1",
+      "MOTION_MOVESTEPS": "mergi %1 pași",
+      "EVENT_WHENFLAGCLICKED": "când se dă click pe @greenFlag",
+      "MOTION_TURNRIGHT": "întoarce @turnRight %1 grade",
+      "MOTION_TURNLEFT": "întoarce @turnLeft %1 grade",
+      "pen.clear": "șterge tot",
+      "pen.stamp": "ștampila",
+      "pen.penDown": "stilou jos",
+      "pen.penUp": "stilou sus",
+      "pen.setColor": "setează culoarea stiloului la %1",
+      "pen.setSize": "setează grosimea stiloului la %1",
+      "CONTROL_FOREVER": "la infinit",
+      "CONTROL_IF": "dacă %1 atunci",
+      "CONTROL_ELSE": "altfel",
+      "CONTROL_REPEAT": "repetă %1",
+      "CONTROL_REPEATUNTIL": "repetă până când %1",
+      "DATA_SETVARIABLETO": "setează %1 la %2",
+      "DATA_CHANGEVARIABLEBY": "modifică %1 cu %2",
+      "OPERATORS_RANDOM": "alege aleator între %1 și %2",
+      "OPERATORS_AND": "%1 și %2",
+      "OPERATORS_OR": "%1 sau %2",
+      "OPERATORS_NOT": "nu %1",
+      "OPERATORS_JOIN": "alătură %1 %2",
+      "OPERATORS_LETTEROF": "litera %1 din %2",
+      "OPERATORS_LENGTH": "lungimea lui %1",
+      "OPERATORS_CONTAINS": "%1 conține %2 ?"
+    },
+    "dropdowns": {},
+    "ignorelt": [],
+    "soundEffects": ["înălțimea sunetului", "deplasare la stânga/dreapta"],
+    "microbitWhen": ["mutat", "scuturat", "sărit"],
+    "osis": ["alte scripturi pentru personaj"],
+    "definePrefix": ["defineste"],
+    "defineSuffix": [],
+    "palette": {"Motion": "Mișcare", "Looks": "Aspect", "Sound": "Sunet", "Events": "Evenimente", "Control": "Control", "Sensing": "Detectare", "Operators": "Operatori", "Variables": "Variabile", "My Blocks": "Blocurile mele"},
+    "math": ["modul", "partea întreagă", "rotunjire prin adaos", "radical", "sin", "cos", "tan", "asin", "acos", "atan", "ln", "log", "e ^", "10 ^"],
+    "aliases": {},
+    "name": "Română",
+    "percentTranslated": 100
+  } });
+  scratchblocks.renderMatching("pre.blocks", { style: "scratch3", languages: ["ro", "en"] });
+</script>
+</body>
+</html>

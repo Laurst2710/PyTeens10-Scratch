@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecția 10: Exerciții cu decizii</title>
+<style>
+  :root { --albastru: #1b4f72; --cadru: #c9d6df; --gri: #5d6d7e; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f7f7fb; color: #000; margin: 0; line-height: 1.55; }
+  .banner { background: #1b4f72; color: #ffffff; padding: 14px 24px; font-size: 18px; font-weight: bold; }
+  .pagina { max-width: 980px; margin: 0 auto; padding: 24px; }
+  h1 { color: #000; font-size: 28px; margin-top: 8px; }
+  h2 { color: #000; font-size: 20px; margin-top: 32px; border-bottom: 2px solid var(--albastru); padding-bottom: 4px; }
+  .card-colorat { background: #eaf2f8; border-left: 6px solid var(--albastru); border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
+  .atentie { background: #fdf2e9; border-left: 6px solid #d35400; border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
+  code { background: #eef1f4; padding: 1px 5px; border-radius: 4px; font-family: Consolas, monospace; }
+  pre.python { background: #ffffff; border: 1px solid var(--cadru); border-radius: 10px; padding: 14px; font-family: Consolas, monospace; font-size: 15px; white-space: pre-wrap; margin: 0; min-height: 40px; }
+  .doua-coloane { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; margin: 12px 0; }
+  @media (max-width: 720px) { .doua-coloane { grid-template-columns: 1fr; } }
+  .eticheta { font-weight: bold; margin-bottom: 8px; font-size: 15px; }
+  .scratch { background: #ffffff; border: 1px solid var(--cadru); border-radius: 10px; padding: 16px; }
+  .exercitiu { background: #ffffff; border: 1px solid var(--cadru); border-radius: 10px; padding: 16px; margin: 18px 0; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--albastru); font-weight: bold; }
+  button { background: var(--albastru); color: #ffffff; border: none; border-radius: 8px; padding: 10px 18px; font-size: 15px; cursor: pointer; margin: 6px 0; }
+  button:hover { opacity: 0.9; }
+  textarea { width: 100%; min-height: 120px; font-family: Consolas, monospace; font-size: 15px; border: 1px solid var(--cadru); border-radius: 8px; padding: 10px; box-sizing: border-box; background: #ffffff; }
+  .iesire { background: #1e1e1e; color: #e6e6e6; font-family: Consolas, monospace; font-size: 15px; border-radius: 8px; padding: 12px; min-height: 40px; white-space: pre-wrap; margin-top: 6px; }
+</style>
+</head>
+<body>
+
+<div class="banner">PyTeens 10 - Python din Scratch 3.0</div>
+
+<div class="pagina">
+
+
+  <h1>Lecția 10: Exerciții cu decizii</h1>
+
+  <div class="card-colorat">
+    <p>În această lecție exersăm blocurile <code>dacă ... atunci</code> și <code>altfel</code> din lecția 9. Pentru fiecare exercițiu, în stânga aveți blocurile Scratch, iar în dreapta scrieți codul Python care face același lucru. Caseta Python are butonul „Rulează”, ca să vedeți rezultatul direct în pagină. Răspunsul este sub exercițiu.</p>
+  </div>
+
+  <h2>1. Compararea numerelor</h2>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 10.1.</strong> Creați variabilele <code>a</code> cu valoarea 8 și <code>b</code> cu valoarea 13. Afișați valoarea cea mai mare.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+setează [a v] la (8)
+setează [b v] la (13)
+dacă &lt;(a v) &gt; (b v)&gt; atunci
+  spune (a v)
+altfel
+  spune (b v)
+end
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <textarea placeholder="Scrieți codul Python aici"></textarea>
+        <button onclick="ruleazaExercitiu(this)">Rulează</button>
+        <div class="iesire"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Creăm variabilele a și b
+a = 8
+b = 13
+# Comparăm cele două valori
+if a &gt; b:
+    print(a)
+else:
+    print(b)
+# Afișează 13</pre>
+    </details>
+  </div>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 10.2.</strong> Creați variabila <code>numar</code> cu valoarea 9. Afișați <code>Divizibil cu 3</code> dacă restul împărțirii la 3 este 0, altfel afișați <code>Nu este divizibil cu 3</code>.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+setează [numar v] la (9)
+dacă &lt;((numar v) mod (3)) = (0)&gt; atunci
+  spune [Divizibil cu 3]
+altfel
+  spune [Nu este divizibil cu 3]
+end
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <textarea placeholder="Scrieți codul Python aici"></textarea>
+        <button onclick="ruleazaExercitiu(this)">Rulează</button>
+        <div class="iesire"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Creăm variabila numar
+numar = 9
+# Restul împărțirii la 3 este 0 dacă numărul se împarte exact
+if numar % 3 == 0:
+    print("Divizibil cu 3")
+else:
+    print("Nu este divizibil cu 3")
+# Afișează Divizibil cu 3</pre>
+    </details>
+  </div>
+
+  <h2>2. Note și condiții</h2>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 10.3.</strong> Creați variabila <code>nota</code> cu valoarea 4. Dacă nota este mai mică decât 5, afișați <code>Respins</code>, altfel afișați <code>Admis</code>.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+setează [nota v] la (4)
+dacă &lt;(nota v) &lt; (5)&gt; atunci
+  spune [Respins]
+altfel
+  spune [Admis]
+end
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <textarea placeholder="Scrieți codul Python aici"></textarea>
+        <button onclick="ruleazaExercitiu(this)">Rulează</button>
+        <div class="iesire"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Creăm variabila nota
+nota = 4
+# Verificăm dacă nota este mai mică decât 5
+if nota &lt; 5:
+    print("Respins")
+else:
+    print("Admis")
+# Afișează Respins</pre>
+    </details>
+  </div>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 10.4.</strong> Creați variabila <code>litera</code> cu textul <code>"a"</code>. Afișați <code>Este litera a</code> dacă litera este egală cu <code>a</code>, altfel afișați <code>Altă literă</code>.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+setează [litera v] la [a]
+dacă &lt;(litera v) = [a]&gt; atunci
+  spune [Este litera a]
+altfel
+  spune [Altă literă]
+end
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <textarea placeholder="Scrieți codul Python aici"></textarea>
+        <button onclick="ruleazaExercitiu(this)">Rulează</button>
+        <div class="iesire"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Creăm variabila litera, cu textul "a"
+litera = "a"
+# Comparăm textul cu "a"
+if litera == "a":
+    print("Este litera a")
+else:
+    print("Altă literă")
+# Afișează Este litera a</pre>
+    </details>
+  </div>
+
+  <h2>3. Condiții combinate</h2>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 10.5.</strong> Creați variabila <code>numar</code> cu valoarea -3. Afișați <code>Numărul este zero sau negativ</code> dacă numărul este egal cu 0 sau mai mic decât 0, altfel afișați <code>Numărul este pozitiv</code>.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+setează [numar v] la (-3)
+dacă &lt;&lt;(numar v) = (0)&gt; sau &lt;(numar v) &lt; (0)&gt;&gt; atunci
+  spune [Numărul este zero sau negativ]
+altfel
+  spune [Numărul este pozitiv]
+end
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <textarea placeholder="Scrieți codul Python aici"></textarea>
+        <button onclick="ruleazaExercitiu(this)">Rulează</button>
+        <div class="iesire"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Creăm variabila numar
+numar = -3
+# Este suficient ca una dintre condiții să fie adevărată
+if numar == 0 or numar &lt; 0:
+    print("Numărul este zero sau negativ")
+else:
+    print("Numărul este pozitiv")
+# Afișează Numărul este zero sau negativ</pre>
+    </details>
+  </div>
+
+  <h2>4. Scrieți și rulați codul</h2>
+  <p>Modificați codul din caseta de mai jos și apăsați butonul. Încercați să schimbați valoarea variabilei <code>nota</code> și observați ce se afișează.</p>
+  <textarea id="casetaCod">nota = 7
+if nota &gt;= 5:
+    print("Admis")
+else:
+    print("Respins")</textarea>
+  <button onclick="ruleazaCod()">Rulează</button>
+  <div class="iesire" id="iesire"></div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/scratchblocks@3.6.4/build/scratchblocks.min.js"></script>
+<script>
+  // Rulăm codul Python cu Skulpt și afișăm rezultatul în zona indicată
+  function executaPython(codul, zonaIesire) {
+    zonaIesire.textContent = "";
+    Sk.configure({
+      // Textul afișat cu print apare în zona de ieșire
+      output: function (text) { zonaIesire.textContent += text; },
+      // Fișierele de bibliotecă necesare pentru import
+      read: function (fisier) {
+        if (Sk.builtinFiles === undefined || Sk.builtinFiles["files"][fisier] === undefined) {
+          throw "Fișierul " + fisier + " nu a fost găsit";
+        }
+        return Sk.builtinFiles["files"][fisier];
+      },
+      python3: true
+    });
+    Sk.misceval.asyncToPromise(function () {
+      return Sk.importMainWithBody("<stdin>", false, codul, true);
+    }).catch(function (eroare) {
+      zonaIesire.textContent += "\nEroare: " + eroare.toString();
+    });
+  }
+
+  // Butonul de la caseta finală
+  function ruleazaCod() {
+    executaPython(document.getElementById("casetaCod").value, document.getElementById("iesire"));
+  }
+
+  // Butonul de la fiecare exercițiu: caseta și ieșirea sunt în aceeași coloană
+  function ruleazaExercitiu(buton) {
+    const coloana = buton.parentElement;
+    executaPython(coloana.querySelector("textarea").value, coloana.querySelector(".iesire"));
+  }
+
+  // Traducerea în română a blocurilor scratchblocks
+  scratchblocks.loadLanguages({ ro: {
+    "commands": {
+      "LOOKS_SAY": "spune %1",
+      "MOTION_MOVESTEPS": "mergi %1 pași",
+      "CONTROL_FOREVER": "la infinit",
+      "CONTROL_IF": "dacă %1 atunci",
+      "CONTROL_ELSE": "altfel",
+      "CONTROL_REPEAT": "repetă %1",
+      "CONTROL_REPEATUNTIL": "repetă până când %1",
+      "DATA_SETVARIABLETO": "setează %1 la %2",
+      "DATA_CHANGEVARIABLEBY": "modifică %1 cu %2",
+      "OPERATORS_RANDOM": "alege aleator între %1 și %2",
+      "OPERATORS_AND": "%1 și %2",
+      "OPERATORS_OR": "%1 sau %2",
+      "OPERATORS_NOT": "nu %1",
+      "OPERATORS_JOIN": "alătură %1 %2",
+      "OPERATORS_LETTEROF": "litera %1 din %2",
+      "OPERATORS_LENGTH": "lungimea lui %1",
+      "OPERATORS_CONTAINS": "%1 conține %2 ?"
+    },
+    "dropdowns": {},
+    "ignorelt": [],
+    "soundEffects": ["înălțimea sunetului", "deplasare la stânga/dreapta"],
+    "microbitWhen": ["mutat", "scuturat", "sărit"],
+    "osis": ["alte scripturi pentru personaj"],
+    "definePrefix": ["defineste"],
+    "defineSuffix": [],
+    "palette": {"Motion": "Mișcare", "Looks": "Aspect", "Sound": "Sunet", "Events": "Evenimente", "Control": "Control", "Sensing": "Detectare", "Operators": "Operatori", "Variables": "Variabile", "My Blocks": "Blocurile mele"},
+    "math": ["modul", "partea întreagă", "rotunjire prin adaos", "radical", "sin", "cos", "tan", "asin", "acos", "atan", "ln", "log", "e ^", "10 ^"],
+    "aliases": {},
+    "name": "Română",
+    "percentTranslated": 100
+  } });
+  scratchblocks.renderMatching("pre.blocks", { style: "scratch3", languages: ["ro", "en"] });
+</script>
+</body>
+</html>

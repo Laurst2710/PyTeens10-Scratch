@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecția 4: Modificarea unei variabile</title>
+<meta name="claude:search" content="Pagină de lecție pentru elevi de 10 ani despre modificarea unei variabile. Compară blocul Scratch modifică cu atribuirea din Python, arată operațiile cu + - * și /, și include exercițiu, quiz și casetă Python rulabilă în browser.">
+<style>
+  :root {
+    --fundal: #f7f7fb;
+    --text: #1d1d1f;
+    --gri: #6b6b76;
+    --cadru: #d9d9e3;
+    --albastru: #3b6ea5;
+    --verde: #2e8b57;
+    --portocaliu: #d9822b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fundal);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .banner { background: #1b4f72; color: #ffffff; padding: 20px 16px; }
+  .banner-interior { max-width: 980px; margin: 0 auto; }
+  .banner small { opacity: 0.85; font-size: 14px; }
+  .banner h1 { margin: 4px 0 0; font-size: 26px; color: #ffffff; }
+  .pagina { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+  h2 { font-size: 20px; margin: 32px 0 12px; }
+  p { margin: 8px 0; }
+  .intro { color: var(--gri); }
+  .card-colorat {
+    background: #e8f0fb;
+    border-left: 4px solid var(--albastru);
+    color: var(--text);
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin: 12px 0;
+  }
+  .doua-coloane {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 720px) {
+    .doua-coloane { grid-template-columns: 1fr; }
+  }
+  .eticheta { font-weight: bold; margin-bottom: 8px; font-size: 15px; }
+  .scratch {
+    background: #ffffff;
+    border: 1px solid var(--cadru);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .python {
+    background: #1e1e2e;
+    color: #f0f0f5;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 0;
+    overflow-x: auto;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .atentie {
+    background: #fff4d6;
+    border-left: 4px solid var(--portocaliu);
+    padding: 12px 14px;
+    border-radius: 6px;
+    margin: 12px 0;
+  }
+  .corect {
+    background: #e6f4ea;
+    border-left: 4px solid var(--verde);
+    padding: 12px 14px;
+    border-radius: 6px;
+    margin: 12px 0;
+  }
+  table { width: 100%; border-collapse: collapse; background: #ffffff; border-radius: 10px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--cadru); vertical-align: top; }
+  th { background: #eef0f7; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eef0f7; padding: 1px 5px; border-radius: 4px; }
+  .exercitiu {
+    background: #ffffff;
+    border: 1px solid var(--cadru);
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 12px;
+  }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--cadru);
+    background: #ffffff;
+    color: #1d1d1f !important;
+    cursor: pointer;
+  }
+  button:hover { background: #eef0f7; }
+  .quiz label {
+    display: block;
+    border: 1px solid var(--cadru);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 6px 0;
+    cursor: pointer;
+    background: #ffffff;
+  }
+  .quiz label:hover { background: #eef0f7; }
+  .quiz input[type="radio"] {
+    transform: scale(1.4);
+    margin-right: 10px;
+    accent-color: var(--albastru);
+  }
+  .rezultat {
+    margin-top: 12px;
+    font-family: Consolas, "Courier New", monospace;
+    background: #f0f0f5;
+    padding: 10px;
+    border-radius: 6px;
+    min-height: 40px;
+    white-space: pre-wrap;
+  }
+  .sb3-comment-label, .sb-comment-label, .sb3-comment-label text, .sb-comment-label text {
+    fill: #000000 !important;
+    color: #000000 !important;
+  }
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <div class="banner-interior">
+    <small>PyTeens 10 - Python din Scratch 3.0</small>
+    <h1>Lecția 4: Modificarea unei variabile</h1>
+  </div>
+</div>
+
+<div class="pagina">
+
+
+  <div class="card-colorat">Modificarea unei variabile înseamnă schimbarea valorii pe care o păstrează. În Scratch folosiți un bloc special. În Python calculați valoarea nouă din cea veche și o puneți din nou în variabilă.</div>
+
+  <h2>1. Scratch și Python</h2>
+  <div class="doua-coloane">
+    <div>
+      <div class="eticheta">Scratch: blocul modifică</div>
+      <div class="scratch">
+<pre class="blocks">
+modifică [scor v] cu (1) // Adunăm 1 la valoarea din scor
+spune (scor v) // Afișăm noua valoare
+</pre>
+      </div>
+    </div>
+    <div>
+      <div class="eticheta">Python: atribuire</div>
+<pre class="python"># Valoarea veche a variabilei scor este 0
+scor = 0
+# Calculăm valoarea nouă: luăm valoarea veche și adunăm 1
+scor = scor + 1
+# Afișăm noua valoare
+print(scor)</pre>
+    </div>
+  </div>
+  <p>În Python nu există un bloc separat pentru modificare. Linia <code>scor = scor + 1</code> citește întâi valoarea veche, apoi calculează rezultatul și îl pune în <code>scor</code>. Partea din dreapta a semnului egal se calculează întâi, apoi rezultatul se atribuie variabilei din stânga.</p>
+
+  <h2>2. Operațiile de bază</h2>
+  <table>
+    <tr><th>Operație</th><th>Semnul în Python</th><th>Exemplu</th><th>Dacă puncte este 10 înainte</th></tr>
+    <tr><td>Adunare</td><td><code>+</code></td><td><code>puncte = puncte + 5</code></td><td>Devine 15</td></tr>
+    <tr><td>Scădere</td><td><code>-</code></td><td><code>puncte = puncte - 4</code></td><td>Devine 6</td></tr>
+    <tr><td>Înmulțire</td><td><code>*</code></td><td><code>puncte = puncte * 2</code></td><td>Devine 20</td></tr>
+    <tr><td>Împărțire</td><td><code>/</code></td><td><code>puncte = puncte / 4</code></td><td>Devine 2.5</td></tr>
+  </table>
+  <p>Înmulțirea se scrie cu <code>*</code>, iar împărțirea cu <code>/</code>. Nu folosiți <code>x</code> sau <code>:</code>.</p>
+
+  <h2>3. Exemplu complet</h2>
+<pre class="python"># Creăm variabila puncte și îi dăm valoarea 0
+puncte = 0
+# Adunăm 5 puncte
+puncte = puncte + 5
+# Scădem 2 puncte
+puncte = puncte - 2
+# Afișăm punctele finale
+print(puncte)
+# Afișează 3</pre>
+
+  <h2>4. Exercițiu</h2>
+  <div class="exercitiu">
+    <p>Scrieți în caseta de la punctul 6 un program care face trei lucruri:</p>
+    <p>1. Creează variabila <code>puncte</code> cu valoarea <code>10</code>.<br>
+       2. Adună <code>7</code> la <code>puncte</code>, apoi scade <code>4</code>.<br>
+       3. Afișează valoarea finală a variabilei <code>puncte</code>.</p>
+    <p>Rezultatul corect este <code>13</code>. Apăsați <strong>Rulează</strong> ca să verificați.</p>
+  </div>
+
+  <h2>5. Quiz</h2>
+  <div class="exercitiu quiz">
+    <p class="intro">Alegeți un singur răspuns pentru fiecare întrebare, făcând clic pe variantă.</p>
+    <p><strong>1.</strong> Ce face linia <code>scor = scor + 1</code>? <em>(Faceți clic pe varianta corectă.)</em></p>
+    <label><input type="radio" name="intrebarea1" value="a"> Creează o nouă variabilă scor</label>
+    <label><input type="radio" name="intrebarea1" value="b"> Calculează valoarea veche plus 1 și pune rezultatul în scor</label>
+    <label><input type="radio" name="intrebarea1" value="c"> Compară scor cu 1</label>
+
+    <p><strong>2.</strong> Ce bloc Scratch modifică valoarea unei variabile cu o cantitate? <em>(Faceți clic pe varianta corectă.)</em></p>
+    <label><input type="radio" name="intrebarea2" value="a"> setează</label>
+    <label><input type="radio" name="intrebarea2" value="b"> modifică</label>
+    <label><input type="radio" name="intrebarea2" value="c"> spune</label>
+
+    <p><strong>3.</strong> Dacă <code>puncte</code> are valoarea 10 și apoi executați <code>puncte = puncte - 4</code>, ce valoare are <code>puncte</code>? <em>(Faceți clic pe varianta corectă.)</em></p>
+    <label><input type="radio" name="intrebarea3" value="a"> 14</label>
+    <label><input type="radio" name="intrebarea3" value="b"> 6</label>
+    <label><input type="radio" name="intrebarea3" value="c"> 10</label>
+
+    <p><strong>4.</strong> Ce semn se folosește pentru împărțire în Python? <em>(Faceți clic pe varianta corectă.)</em></p>
+    <label><input type="radio" name="intrebarea4" value="a"> :</label>
+    <label><input type="radio" name="intrebarea4" value="b"> ÷</label>
+    <label><input type="radio" name="intrebarea4" value="c"> /</label>
+
+    <p><button onclick="verificaQuiz()">Verifică răspunsurile</button></p>
+    <div class="rezultat" id="rezultatQuiz"></div>
+  </div>
+
+  <h2>6. Scrieți și rulați codul</h2>
+  <p>Skulpt este un interpretor Python care rulează direct în browser. Nu trebuie instalat nimic: scrieți programul în caseta de mai jos, apoi apăsați <strong>Rulează</strong>. Rezultatul apare sub casetă.</p>
+  <p>Dacă vreți să continuați în Thonny, copiați textul din casetă și lipiți-l în editorul Thonny. Acolo rulați programul cu butonul Run sau cu tasta F5.</p>
+  <div class="exercitiu">
+    <textarea id="casetaCod" rows="9" style="width:100%;font-family:Consolas,'Courier New',monospace;font-size:15px;padding:10px;border:1px solid var(--cadru);border-radius:8px;"># Creăm variabila puncte și îi dăm valoarea 0
+puncte = 0
+# Adunăm 5 puncte
+puncte = puncte + 5
+# Scădem 2 puncte
+puncte = puncte - 2
+# Afișăm punctele
+print(puncte)</textarea>
+    <p><button onclick="ruleazaCodul()">Rulează</button> <button onclick="revinoLaExemplu()">Revino la exemplu</button> <button onclick="copiazaCodul()">Copiază codul</button></p>
+    <div class="rezultat" id="iesireCod"></div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+  <script>
+    // Textul de la care pornim, ca să putem reveni la el
+    var exempluInitial = '# Creăm variabila puncte și îi dăm valoarea 0\npuncte = 0\n# Adunăm 5 puncte\npuncte = puncte + 5\n# Scădem 2 puncte\npuncte = puncte - 2\n# Afișăm punctele\nprint(puncte)';
+    // Reține textul afișat de program, rând cu rând
+    var textIesireCod = [];
+
+    // Primește o bucată de text de la program și o adaugă la rezultat
+    function scrieIesireCod(bucataText) {
+      textIesireCod.push(bucataText);
+    }
+
+    // Citește modulele standard Python, într-o formă pe care o înțeleg Skulpt
+    function citesteFisierCod(numeFisier) {
+      if (Sk.builtinFiles === undefined || Sk.builtinFiles["files"][numeFisier] === undefined) {
+        throw new Error("Lipsește modulul " + numeFisier);
+      }
+      return Sk.builtinFiles["files"][numeFisier];
+    }
+
+    // Rulează codul scris în casetă și afișează rezultatul sau eroarea
+    function ruleazaCodul() {
+      var codScris = document.getElementById("casetaCod").value;
+      var casetaIesire = document.getElementById("iesireCod");
+      textIesireCod = [];
+      Sk.configure({
+        output: scrieIesireCod,
+        read: citesteFisierCod,
+        python3: true
+      });
+      Sk.misceval.asyncToPromise(function () {
+        return Sk.importMainWithBody("<stdin>", false, codScris, true);
+      }).then(function () {
+        casetaIesire.textContent = textIesireCod.join("");
+      }).catch(function (eroareCod) {
+        casetaIesire.textContent = "Eroare: " + eroareCod.toString();
+      });
+    }
+
+    // Copiază textul din casetă în clipboard, ca elevul să-l lipească în Thonny
+    function copiazaCodul() {
+      var codDeCopiat = document.getElementById("casetaCod").value;
+      var mesajCopiere = document.getElementById("iesireCod");
+      navigator.clipboard.writeText(codDeCopiat).then(function () {
+        mesajCopiere.textContent = "Codul a fost copiat. Lipiți-l în Thonny.";
+      }).catch(function () {
+        mesajCopiere.textContent = "Nu s-a putut copia automat. Selectați textul din casetă și copiați-l manual.";
+      });
+    }
+
+    // Pune în casetă exemplul inițial
+    function revinoLaExemplu() {
+      document.getElementById("casetaCod").value = exempluInitial;
+      document.getElementById("iesireCod").textContent = "";
+    }
+
+    // Verifică răspunsurile selectate și numără câte sunt corecte
+    function verificaQuiz() {
+      var raspunsuriCorecte = { intrebarea1: "b", intrebarea2: "b", intrebarea3: "b", intrebarea4: "c" };
+      var numarCorecte = 0;
+      for (var numeIntrebare in raspunsuriCorecte) {
+        var raspunsSelectat = document.querySelector('input[name="' + numeIntrebare + '"]:checked');
+        if (raspunsSelectat && raspunsSelectat.value === raspunsuriCorecte[numeIntrebare]) {
+          numarCorecte = numarCorecte + 1;
+        }
+      }
+      document.getElementById("rezultatQuiz").textContent = "Ați răspuns corect la " + numarCorecte + " din 4 întrebări.";
+    }
+  </script>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/scratchblocks@3.6.4/build/scratchblocks.min.js"></script>
+<script>
+  // Traducerea în română a blocurilor, din scratchblocks 3.6.4, inclusă în pagină
+  scratchblocks.loadLanguages({ ro: {
+    "commands": {
+      "EVENT_WHENFLAGCLICKED": "când se dă click pe @greenFlag",
+      "LOOKS_SAYFORSECS": "spune %1 pentru %2 secunde",
+      "LOOKS_SAY": "spune %1",
+      "MOTION_MOVESTEPS": "mergi %1 pași",
+      "CONTROL_FOREVER": "la infinit",
+      "CONTROL_IF": "dacă %1 atunci",
+      "CONTROL_ELSE": "altfel",
+      "CONTROL_REPEAT": "repetă %1",
+      "CONTROL_REPEATUNTIL": "repetă până când %1",
+      "DATA_SETVARIABLETO": "setează %1 la %2",
+      "DATA_CHANGEVARIABLEBY": "modifică %1 cu %2",
+      "SENSING_ASKANDWAIT": "întreabă %1 și așteaptă"
+    },
+    "dropdowns": {},
+    "ignorelt": [],
+    "soundEffects": ["înălțimea sunetului", "deplasare la stânga/dreapta"],
+    "microbitWhen": ["mutat", "scuturat", "sărit"],
+    "osis": ["alte scripturi pentru personaj"],
+    "definePrefix": ["defineste"],
+    "defineSuffix": [],
+    "palette": {"Motion": "Mișcare", "Looks": "Aspect", "Sound": "Sunet", "Events": "Evenimente", "Control": "Control", "Sensing": "Detectare", "Operators": "Operatori", "Variables": "Variabile", "My Blocks": "Blocurile mele"},
+    "math": ["modul", "parțea întreagă", "rotunjire prin adaos", "radical", "sin", "cos", "tan", "asin", "acos", "atan", "ln", "log", "e ^", "10 ^"],
+    "aliases": {"când se face click pe stegulețul verde": "EVENT_WHENFLAGCLICKED"},
+    "name": "Română",
+    "percentTranslated": 100
+  } });
+  scratchblocks.renderMatching("pre.blocks", { style: "scratch3", languages: ["ro", "en"] });
+</script>
+</body>
+</html>

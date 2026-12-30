@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecția 8: Exerciții cu repetiții</title>
+<style>
+  :root { --albastru: #1b4f72; --cadru: #c9d6df; --gri: #5d6d7e; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f7f7fb; color: #000; margin: 0; line-height: 1.55; }
+  .banner { background: #1b4f72; color: #ffffff; padding: 14px 24px; font-size: 18px; font-weight: bold; }
+  .pagina { max-width: 980px; margin: 0 auto; padding: 24px; }
+  h1 { color: #000; font-size: 28px; margin-top: 8px; }
+  h2 { color: #000; font-size: 20px; margin-top: 32px; border-bottom: 2px solid var(--albastru); padding-bottom: 4px; }
+  h3 { color: #000; font-size: 17px; margin-top: 22px; }
+  .card-colorat { background: #eaf2f8; border-left: 6px solid var(--albastru); border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
+  .atentie { background: #fdf2e9; border-left: 6px solid #d35400; border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
+  code { background: #eef1f4; padding: 1px 5px; border-radius: 4px; font-family: Consolas, monospace; }
+  pre.python { background: #ffffff; border: 1px solid var(--cadru); border-radius: 10px; padding: 14px; font-family: Consolas, monospace; font-size: 15px; white-space: pre-wrap; margin: 0; min-height: 40px; }
+  .doua-coloane { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; margin: 12px 0; }
+  @media (max-width: 720px) { .doua-coloane { grid-template-columns: 1fr; } }
+  .eticheta { font-weight: bold; margin-bottom: 8px; font-size: 15px; }
+  .scratch { background: #ffffff; border: 1px solid var(--cadru); border-radius: 10px; padding: 16px; }
+  .exercitiu { background: #ffffff; border: 1px solid var(--cadru); border-radius: 10px; padding: 16px; margin: 18px 0; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--albastru); font-weight: bold; }
+  button { background: var(--albastru); color: #ffffff; border: none; border-radius: 8px; padding: 10px 18px; font-size: 15px; cursor: pointer; margin: 6px 0; }
+  button:hover { opacity: 0.9; }
+  textarea { width: 100%; min-height: 120px; font-family: Consolas, monospace; font-size: 15px; border: 1px solid var(--cadru); border-radius: 8px; padding: 10px; box-sizing: border-box; background: #ffffff; }
+  .iesire { background: #1e1e1e; color: #e6e6e6; font-family: Consolas, monospace; font-size: 15px; border-radius: 8px; padding: 12px; min-height: 40px; white-space: pre-wrap; margin-top: 6px; }
+</style>
+</head>
+<body>
+
+<div class="banner">PyTeens 10 - Python din Scratch 3.0</div>
+
+<div class="pagina">
+
+
+  <h1>Lecția 8: Exerciții cu repetiții</h1>
+
+  <div class="card-colorat">
+    <p>În această lecție exersăm repetițiile din lecția 7. Pentru fiecare exercițiu, în stânga aveți blocurile Scratch, iar în dreapta scrieți codul Python care face același lucru. Caseta Python are butonul „Rulează”, ca să vedeți rezultatul direct în pagină. Răspunsul este sub exercițiu.</p>
+  </div>
+
+  <div class="atentie">
+    <p>Nu rulați o buclă <code>while True</code> fără <code>break</code>. Browserul rulează codul pe același fir de execuție, iar o buclă infinită blochează pagina până când închideți fereastra.</p>
+  </div>
+
+  <h2>1. Afișarea numerelor</h2>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 8.1.</strong> Scrieți în Python un program care afișează numerele de la 1 la 10, fiecare pe o linie nouă. Blocurile Scratch din stânga arată ce face programul.</p>
+    <div class="card-colorat">
+      <p><strong>Pași în Thonny:</strong></p>
+      <ol>
+        <li>Deschideți Thonny.</li>
+        <li>Scrieți codul în fereastra de cod, folosind o buclă <code>for</code> cu <code>range(1, 11)</code> și <code>print</code>.</li>
+        <li>Apăsați F5 sau butonul verde „Run”.</li>
+        <li>În zona de jos apar numerele 1, 2, ..., 10, fiecare pe o linie.</li>
+      </ol>
+    </div>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+setează [contor v] la (0)
+repetă (10)
+  modifică [contor v] cu (1)
+  spune (contor v)
+end
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <textarea placeholder="Scrieți codul Python aici"></textarea>
+        <button onclick="ruleazaExercitiu(this)">Rulează</button>
+        <div class="iesire"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Parcurgem numerele de la 1 la 10
+for numar in range(1, 11):
+    # Afișăm numărul curent
+    print(numar)</pre>
+    </details>
+  </div>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 8.2.</strong> Afișați tabla înmulțirii cu 3: rezultatele lui 3 · 1, 3 · 2, ..., 3 · 10.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+setează [contor v] la (0)
+repetă (10)
+  modifică [contor v] cu (1)
+  spune ((3) * (contor v))
+end
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <textarea placeholder="Scrieți codul Python aici"></textarea>
+        <button onclick="ruleazaExercitiu(this)">Rulează</button>
+        <div class="iesire"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Parcurgem numerele de la 1 la 10
+for numar in range(1, 11):
+    # Afișăm produsul lui 3 cu numărul curent
+    print(3 * numar)</pre>
+    </details>
+  </div>
+
+  <h2>2. Sume</h2>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 8.3.</strong> Calculați suma numerelor de la 1 la 10 și afișați rezultatul.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+setează [suma v] la (0)
+setează [contor v] la (0)
+repetă (10)
+  modifică [contor v] cu (1)
+  modifică [suma v] cu (contor v)
+end
+spune (suma v)
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <textarea placeholder="Scrieți codul Python aici"></textarea>
+        <button onclick="ruleazaExercitiu(this)">Rulează</button>
+        <div class="iesire"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Pornim suma de la 0
+suma = 0
+# Adunăm fiecare număr de la 1 la 10
+for numar in range(1, 11):
+    # Adăugăm numărul curent la sumă
+    suma = suma + numar
+# Afișăm suma finală
+print(suma)
+# Afișează 55</pre>
+    </details>
+  </div>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 8.4.</strong> Pentru numărul <code>4215</code>, calculați suma cifrelor (4 + 2 + 1 + 5) și afișați rezultatul.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+setează [numar v] la (4215)
+setează [suma v] la (0)
+setează [contor v] la (0)
+repetă (lungimea lui (numar v))
+  modifică [contor v] cu (1)
+  modifică [suma v] cu (litera (contor v) din (numar v))
+end
+spune (suma v)
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <textarea placeholder="Scrieți codul Python aici"></textarea>
+        <button onclick="ruleazaExercitiu(this)">Rulează</button>
+        <div class="iesire"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Creăm variabila numar
+numar = 4215
+# Transformăm numărul în text, ca să putem parcurge cifrele una câte una
+cifre = str(numar)
+# Pornim suma de la 0
+suma = 0
+# Parcurgem fiecare cifră din text
+for cifra in cifre:
+    # Transformăm cifra din text în număr și o adunăm la sumă
+    suma = suma + int(cifra)
+# Afișăm suma cifrelor
+print(suma)
+# Afișează 12</pre>
+    </details>
+  </div>
+
+  <h2>3. Cifrele unui număr</h2>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 8.5.</strong> Pentru numărul <code>4215</code>, afișați câte cifre are.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+setează [numar v] la (4215)
+setează [numar cifre v] la (0)
+repetă (lungimea lui (numar v))
+  modifică [numar cifre v] cu (1)
+end
+spune (numar cifre v)
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <textarea placeholder="Scrieți codul Python aici"></textarea>
+        <button onclick="ruleazaExercitiu(this)">Rulează</button>
+        <div class="iesire"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Creăm variabila numar
+numar = 4215
+# Transformăm numărul în text, ca să parcurgem cifrele
+cifre = str(numar)
+# Pornim contorul de cifre de la 0
+numar_cifre = 0
+# Pentru fiecare cifră, mărim contorul cu 1
+for cifra in cifre:
+    numar_cifre = numar_cifre + 1
+# Afișăm câte cifre are numărul
+print(numar_cifre)
+# Afișează 4</pre>
+    </details>
+  </div>
+
+  <h2>4. Repetă până când</h2>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 8.6.</strong> Pornind de la 1, dublați valoarea și afișați fiecare valoare, cât timp ea este cel mult 100.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+setează [valoare v] la (1)
+repetă până când &lt;(valoare v) &gt; (100)&gt;
+  spune (valoare v)
+  setează [valoare v] la ((valoare v) * (2))
+end
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <textarea placeholder="Scrieți codul Python aici"></textarea>
+        <button onclick="ruleazaExercitiu(this)">Rulează</button>
+        <div class="iesire"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Pornim de la valoarea 1
+valoare = 1
+# Bucla continuă cât timp valoarea este cel mult 100
+while valoare &lt;= 100:
+    # Afișăm valoarea curentă
+    print(valoare)
+    # Dublăm valoarea pentru pasul următor
+    valoare = valoare * 2
+# Afișează 1, 2, 4, 8, 16, 32, 64</pre>
+    </details>
+  </div>
+
+  <h2>5. Scrieți și rulați codul</h2>
+  <p>Modificați codul din caseta de mai jos și apăsați butonul. Caseta calculează suma cifrelor numărului din variabila <code>numar</code>.</p>
+  <textarea id="casetaCod"># Numărul pentru care calculăm suma cifrelor
+numar = 4215
+# Transformăm numărul în text
+cifre = str(numar)
+# Pornim suma de la 0
+suma = 0
+# Adunăm fiecare cifră
+for cifra in cifre:
+    suma = suma + int(cifra)
+# Afișăm rezultatul
+print(suma)</textarea>
+  <button onclick="ruleazaCod()">Rulează</button>
+  <div class="iesire" id="iesire"></div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/scratchblocks@3.6.4/build/scratchblocks.min.js"></script>
+<script>
+  // Rulăm codul Python cu Skulpt și afișăm rezultatul în zona indicată
+  function executaPython(codul, zonaIesire) {
+    zonaIesire.textContent = "";
+    Sk.configure({
+      // Textul afișat cu print apare în zona de ieșire
+      output: function (text) { zonaIesire.textContent += text; },
+      // Fișierele de bibliotecă necesare pentru import
+      read: function (fisier) {
+        if (Sk.builtinFiles === undefined || Sk.builtinFiles["files"][fisier] === undefined) {
+          throw "Fișierul " + fisier + " nu a fost găsit";
+        }
+        return Sk.builtinFiles["files"][fisier];
+      },
+      python3: true
+    });
+    Sk.misceval.asyncToPromise(function () {
+      return Sk.importMainWithBody("<stdin>", false, codul, true);
+    }).catch(function (eroare) {
+      zonaIesire.textContent += "\nEroare: " + eroare.toString();
+    });
+  }
+
+  // Butonul de la caseta finală
+  function ruleazaCod() {
+    executaPython(document.getElementById("casetaCod").value, document.getElementById("iesire"));
+  }
+
+  // Butonul de la fiecare exercițiu: caseta și ieșirea sunt în aceeași coloană
+  function ruleazaExercitiu(buton) {
+    const coloana = buton.parentElement;
+    executaPython(coloana.querySelector("textarea").value, coloana.querySelector(".iesire"));
+  }
+
+  // Traducerea în română a blocurilor scratchblocks
+  scratchblocks.loadLanguages({ ro: {
+    "commands": {
+      "LOOKS_SAY": "spune %1",
+      "MOTION_MOVESTEPS": "mergi %1 pași",
+      "CONTROL_FOREVER": "la infinit",
+      "CONTROL_IF": "dacă %1 atunci",
+      "CONTROL_ELSE": "altfel",
+      "CONTROL_REPEAT": "repetă %1",
+      "CONTROL_REPEATUNTIL": "repetă până când %1",
+      "DATA_SETVARIABLETO": "setează %1 la %2",
+      "DATA_CHANGEVARIABLEBY": "modifică %1 cu %2",
+      "OPERATORS_RANDOM": "alege aleator între %1 și %2",
+      "OPERATORS_AND": "%1 și %2",
+      "OPERATORS_OR": "%1 sau %2",
+      "OPERATORS_NOT": "nu %1",
+      "OPERATORS_JOIN": "alătură %1 %2",
+      "OPERATORS_LETTEROF": "litera %1 din %2",
+      "OPERATORS_LENGTH": "lungimea lui %1",
+      "OPERATORS_CONTAINS": "%1 conține %2 ?"
+    },
+    "dropdowns": {},
+    "ignorelt": [],
+    "soundEffects": ["înălțimea sunetului", "deplasare la stânga/dreapta"],
+    "microbitWhen": ["mutat", "scuturat", "sărit"],
+    "osis": ["alte scripturi pentru personaj"],
+    "definePrefix": ["defineste"],
+    "defineSuffix": [],
+    "palette": {"Motion": "Mișcare", "Looks": "Aspect", "Sound": "Sunet", "Events": "Evenimente", "Control": "Control", "Sensing": "Detectare", "Operators": "Operatori", "Variables": "Variabile", "My Blocks": "Blocurile mele"},
+    "math": ["modul", "partea întreagă", "rotunjire prin adaos", "radical", "sin", "cos", "tan", "asin", "acos", "atan", "ln", "log", "e ^", "10 ^"],
+    "aliases": {},
+    "name": "Română",
+    "percentTranslated": 100
+  } });
+  scratchblocks.renderMatching("pre.blocks", { style: "scratch3", languages: ["ro", "en"] });
+</script>
+</body>
+</html>

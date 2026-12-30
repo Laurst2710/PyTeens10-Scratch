@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecția 9: Decizii</title>
+<style>
+  :root { --albastru: #1b4f72; --cadru: #c9d6df; --gri: #5d6d7e; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f7f7fb; color: #000; margin: 0; line-height: 1.55; }
+  .banner { background: #1b4f72; color: #ffffff; padding: 14px 24px; font-size: 18px; font-weight: bold; }
+  .pagina { max-width: 980px; margin: 0 auto; padding: 24px; }
+  h1 { color: #000; font-size: 28px; margin-top: 8px; }
+  h2 { color: #000; font-size: 20px; margin-top: 32px; border-bottom: 2px solid var(--albastru); padding-bottom: 4px; }
+  h3 { color: #000; font-size: 17px; margin-top: 22px; }
+  .card-colorat { background: #eaf2f8; border-left: 6px solid var(--albastru); border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
+  .atentie { background: #fdf2e9; border-left: 6px solid #d35400; border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
+  code { background: #eef1f4; padding: 1px 5px; border-radius: 4px; font-family: Consolas, monospace; }
+  pre.python { background: #ffffff; border: 1px solid var(--cadru); border-radius: 10px; padding: 14px; font-family: Consolas, monospace; font-size: 15px; white-space: pre-wrap; margin: 0; min-height: 40px; }
+  .doua-coloane { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; margin: 12px 0; }
+  @media (max-width: 720px) { .doua-coloane { grid-template-columns: 1fr; } }
+  .eticheta { font-weight: bold; margin-bottom: 8px; font-size: 15px; }
+  .scratch { background: #ffffff; border: 1px solid var(--cadru); border-radius: 10px; padding: 16px; }
+  .exercitiu { background: #ffffff; border: 1px solid var(--cadru); border-radius: 10px; padding: 16px; margin: 18px 0; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--albastru); font-weight: bold; }
+  .quiz { background: #ffffff; border: 1px solid var(--cadru); border-radius: 10px; padding: 16px 20px; margin: 12px 0; }
+  .quiz label { display: block; margin: 4px 0; }
+  .quiz p { margin: 14px 0 6px 0; }
+  button { background: var(--albastru); color: #ffffff; border: none; border-radius: 8px; padding: 10px 18px; font-size: 15px; cursor: pointer; margin: 6px 0; }
+  button:hover { opacity: 0.9; }
+  .rezultat { font-weight: bold; margin-top: 10px; min-height: 22px; }
+  textarea { width: 100%; min-height: 120px; font-family: Consolas, monospace; font-size: 15px; border: 1px solid var(--cadru); border-radius: 8px; padding: 10px; box-sizing: border-box; background: #ffffff; }
+  .iesire { background: #1e1e1e; color: #e6e6e6; font-family: Consolas, monospace; font-size: 15px; border-radius: 8px; padding: 12px; min-height: 40px; white-space: pre-wrap; margin-top: 6px; }
+</style>
+</head>
+<body>
+
+<div class="banner">PyTeens 10 - Python din Scratch 3.0</div>
+
+<div class="pagina">
+
+
+  <h1>Lecția 9: Decizii</h1>
+
+  <div class="card-colorat">
+    <p>În lecțiile anterioare, programul executa aceleași instrucțiuni în ordine sau de mai multe ori. În această lecție programul alege între două variante, în funcție de o condiție. În Scratch aceasta este blocul <code>dacă ... atunci</code>. În Python se scrie cu <code>if</code> și <code>else</code>.</p>
+  </div>
+
+  <h2>1. Blocul dacă ... atunci</h2>
+  <p>Blocul <code>dacă ... atunci</code> execută ce este în interior doar dacă condiția este adevărată. Dacă este falsă, ce este în interior este sărit. În Python, condiția se scrie după <code>if</code>, urmată de două puncte, iar instrucțiunile din interior se scriu cu indentare.</p>
+
+  <div class="doua-coloane">
+    <div>
+      <div class="eticheta">Scratch</div>
+      <div class="scratch"><pre class="blocks">
+setează [varsta v] la (12)
+dacă &lt;(varsta v) &lt; (18)&gt; atunci
+  spune [Ești minor]
+end
+</pre></div>
+    </div>
+    <div>
+      <div class="eticheta">Python</div>
+      <pre class="python"># Creăm variabila varsta
+varsta = 12
+# Condiția este adevărată, deci instrucțiunea din interior se execută
+if varsta &lt; 18:
+    print("Ești minor")</pre>
+    </div>
+  </div>
+
+  <h2>2. Blocul dacă ... atunci ... altfel</h2>
+  <p>Blocul <code>altfel</code> adaugă a doua variantă. Se execută una dintre cele două ramuri, niciodată amândouă. În Python, ramura din <code>else</code> se execută când condiția din <code>if</code> este falsă.</p>
+
+  <div class="doua-coloane">
+    <div>
+      <div class="eticheta">Scratch</div>
+      <div class="scratch"><pre class="blocks">
+setează [varsta v] la (20)
+dacă &lt;(varsta v) &lt; (18)&gt; atunci
+  spune [Ești minor]
+altfel
+  spune [Ești adult]
+end
+</pre></div>
+    </div>
+    <div>
+      <div class="eticheta">Python</div>
+      <pre class="python"># Creăm variabila varsta
+varsta = 20
+# Condiția este falsă, deci se execută ramura din else
+if varsta &lt; 18:
+    print("Ești minor")
+else:
+    print("Ești adult")</pre>
+    </div>
+  </div>
+
+  <h2>3. Condiții în Python</h2>
+  <p>Condițiile folosesc operatorii de comparație din lecția 5. Ele dau rezultatul <code>True</code> sau <code>False</code>.</p>
+  <table style="width:100%; border-collapse:collapse; margin:12px 0; background:#ffffff;">
+    <tr><th style="border:1px solid var(--cadru); padding:8px; background:#eaf2f8; text-align:left;">Scratch</th><th style="border:1px solid var(--cadru); padding:8px; background:#eaf2f8; text-align:left;">Python</th><th style="border:1px solid var(--cadru); padding:8px; background:#eaf2f8; text-align:left;">Înseamnă</th></tr>
+    <tr><td style="border:1px solid var(--cadru); padding:8px;">=</td><td style="border:1px solid var(--cadru); padding:8px;"><code>==</code></td><td style="border:1px solid var(--cadru); padding:8px;">egal cu</td></tr>
+    <tr><td style="border:1px solid var(--cadru); padding:8px;">&gt;</td><td style="border:1px solid var(--cadru); padding:8px;"><code>&gt;</code></td><td style="border:1px solid var(--cadru); padding:8px;">mai mare decât</td></tr>
+    <tr><td style="border:1px solid var(--cadru); padding:8px;">&lt;</td><td style="border:1px solid var(--cadru); padding:8px;"><code>&lt;</code></td><td style="border:1px solid var(--cadru); padding:8px;">mai mic decât</td></tr>
+    <tr><td style="border:1px solid var(--cadru); padding:8px;">nu =</td><td style="border:1px solid var(--cadru); padding:8px;"><code>!=</code></td><td style="border:1px solid var(--cadru); padding:8px;">diferit de</td></tr>
+  </table>
+
+  <div class="atentie">
+    <p>Nu confundați <code>=</code> cu <code>==</code>. Un singur semn egal înseamnă atribuire, adică pune o valoare într-o variabilă. Două semne egale înseamnă comparație, adică verifică dacă două valori sunt egale.</p>
+  </div>
+
+  <h2>4. Indentarea</h2>
+  <p>Instrucțiunile din interiorul lui <code>if</code> și <code>else</code> se scriu cu patru spații mai în dreapta, exact ca în lecția 7 pentru bucle. Dacă indentarea lipsește sau este greșită, Python afișează o eroare.</p>
+
+  <h2>5. Exerciții</h2>
+  <p>Pentru fiecare exercițiu, scrieți codul Python în caseta din dreapta și apăsați „Rulează”. Răspunsul este ascuns sub exercițiu.</p>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 9.1.</strong> Creați variabila <code>scor</code> cu valoarea 4. Dacă scorul este mai mare decât 4, afișați <code>Ai trecut</code>. Altfel, afișați <code>Mai încearcă</code>.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+setează [scor v] la (4)
+dacă &lt;(scor v) &gt; (4)&gt; atunci
+  spune [Ai trecut]
+altfel
+  spune [Mai încearcă]
+end
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <textarea placeholder="Scrieți codul Python aici"></textarea>
+        <button onclick="ruleazaExercitiu(this)">Rulează</button>
+        <div class="iesire"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Creăm variabila scor
+scor = 4
+# Verificăm dacă scorul este mai mare decât 4
+if scor &gt; 4:
+    print("Ai trecut")
+else:
+    print("Mai încearcă")
+# Afișează Mai încearcă</pre>
+    </details>
+  </div>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 9.2.</strong> Creați variabila <code>numar</code> cu valoarea 7. Afișați <code>Par</code> dacă numărul se împarte exact la 2, altfel afișați <code>Impar</code>. Folosiți operatorul <code>%</code> din lecția 5.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+setează [numar v] la (7)
+dacă &lt;((numar v) mod (2)) = (0)&gt; atunci
+  spune [Par]
+altfel
+  spune [Impar]
+end
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <textarea placeholder="Scrieți codul Python aici"></textarea>
+        <button onclick="ruleazaExercitiu(this)">Rulează</button>
+        <div class="iesire"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Creăm variabila numar
+numar = 7
+# Restul împărțirii la 2 este 0 pentru numerele pare
+if numar % 2 == 0:
+    print("Par")
+else:
+    print("Impar")
+# Afișează Impar</pre>
+    </details>
+  </div>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 9.3.</strong> Creați variabila <code>varsta</code> cu valoarea 10. Dacă are mai puțin de 12 ani, afișați <code>Copil</code>. Altfel, nu afișați nimic.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+setează [varsta v] la (10)
+dacă &lt;(varsta v) &lt; (12)&gt; atunci
+  spune [Copil]
+end
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <textarea placeholder="Scrieți codul Python aici"></textarea>
+        <button onclick="ruleazaExercitiu(this)">Rulează</button>
+        <div class="iesire"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Creăm variabila varsta
+varsta = 10
+# Fără else, instrucțiunea se execută doar dacă condiția este adevărată
+if varsta &lt; 12:
+    print("Copil")
+# Afișează Copil</pre>
+    </details>
+  </div>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 9.4.</strong> Creați variabila <code>varsta</code> cu valoarea 9. Afișați <code>Din intervalul 8-11</code> dacă varsta este mai mare decât 7 și mai mică decât 12.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+setează [varsta v] la (9)
+dacă &lt;&lt;(varsta v) &gt; (7)&gt; și &lt;(varsta v) &lt; (12)&gt;&gt; atunci
+  spune [Din intervalul 8-11]
+end
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <textarea placeholder="Scrieți codul Python aici"></textarea>
+        <button onclick="ruleazaExercitiu(this)">Rulează</button>
+        <div class="iesire"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Creăm variabila varsta
+varsta = 9
+# Ambele condiții trebuie să fie adevărate, deci folosim and
+if varsta &gt; 7 and varsta &lt; 12:
+    print("Din intervalul 8-11")
+# Afișează Din intervalul 8-11</pre>
+    </details>
+  </div>
+
+  <h2>6. Quiz</h2>
+  <div class="quiz" id="quiz">
+    <p><strong>1. Care bloc Scratch are două ramuri?</strong></p>
+    <label><input type="radio" name="intrebarea1" value="a"> a) dacă ... atunci</label>
+    <label><input type="radio" name="intrebarea1" value="b"> b) dacă ... atunci ... altfel</label>
+    <label><input type="radio" name="intrebarea1" value="c"> c) repetă (10)</label>
+
+    <p><strong>2. Ce afișează programul?</strong></p>
+    <pre class="python">numar = 4
+if numar % 2 == 0:
+    print("par")
+else:
+    print("impar")</pre>
+    <label><input type="radio" name="intrebarea2" value="a"> a) par</label>
+    <label><input type="radio" name="intrebarea2" value="b"> b) impar</label>
+    <label><input type="radio" name="intrebarea2" value="c"> c) 4</label>
+
+    <p><strong>3. Cum se scrie comparația „egal cu” în Python?</strong></p>
+    <label><input type="radio" name="intrebarea3" value="a"> a) numar = 5</label>
+    <label><input type="radio" name="intrebarea3" value="b"> b) numar == 5</label>
+    <label><input type="radio" name="intrebarea3" value="c"> c) numar := 5</label>
+
+    <p><strong>4. Ce trebuie să aibă instrucțiunile din interiorul lui if?</strong></p>
+    <label><input type="radio" name="intrebarea4" value="a"> a) indentare</label>
+    <label><input type="radio" name="intrebarea4" value="b"> b) acolade</label>
+    <label><input type="radio" name="intrebarea4" value="c"> c) cuvântul end</label>
+
+    <br>
+    <button onclick="verificaQuiz()">Verifică răspunsurile</button>
+    <div class="rezultat" id="rezultatQuiz"></div>
+  </div>
+
+  <h2>7. Scrieți și rulați codul</h2>
+  <p>Modificați codul din caseta de mai jos și apăsați butonul.</p>
+  <textarea id="casetaCod">varsta = 15
+if varsta &gt;= 18:
+    print("Adult")
+else:
+    print("Minor")</textarea>
+  <button onclick="ruleazaCod()">Rulează</button>
+  <div class="iesire" id="iesire"></div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/scratchblocks@3.6.4/build/scratchblocks.min.js"></script>
+<script>
+  // Verificăm răspunsurile din quiz
+  function verificaQuiz() {
+    const raspunsuriCorecte = { intrebarea1: "b", intrebarea2: "a", intrebarea3: "b", intrebarea4: "a" };
+    let numarCorecte = 0;
+    for (const intrebare in raspunsuriCorecte) {
+      const raspunsAles = document.querySelector('input[name="' + intrebare + '"]:checked');
+      if (raspunsAles && raspunsAles.value === raspunsuriCorecte[intrebare]) {
+        numarCorecte = numarCorecte + 1;
+      }
+    }
+    document.getElementById("rezultatQuiz").textContent = "Răspunsuri corecte: " + numarCorecte + " din 4";
+  }
+
+  // Rulăm codul Python cu Skulpt și afișăm rezultatul în zona indicată
+  function executaPython(codul, zonaIesire) {
+    zonaIesire.textContent = "";
+    Sk.configure({
+      // Textul afișat cu print apare în zona de ieșire
+      output: function (text) { zonaIesire.textContent += text; },
+      // Fișierele de bibliotecă necesare pentru import
+      read: function (fisier) {
+        if (Sk.builtinFiles === undefined || Sk.builtinFiles["files"][fisier] === undefined) {
+          throw "Fișierul " + fisier + " nu a fost găsit";
+        }
+        return Sk.builtinFiles["files"][fisier];
+      },
+      python3: true
+    });
+    Sk.misceval.asyncToPromise(function () {
+      return Sk.importMainWithBody("<stdin>", false, codul, true);
+    }).catch(function (eroare) {
+      zonaIesire.textContent += "\nEroare: " + eroare.toString();
+    });
+  }
+
+  // Butonul de la caseta finală
+  function ruleazaCod() {
+    executaPython(document.getElementById("casetaCod").value, document.getElementById("iesire"));
+  }
+
+  // Butonul de la fiecare exercițiu: caseta și ieșirea sunt în aceeași coloană
+  function ruleazaExercitiu(buton) {
+    const coloana = buton.parentElement;
+    executaPython(coloana.querySelector("textarea").value, coloana.querySelector(".iesire"));
+  }
+
+  // Traducerea în română a blocurilor scratchblocks
+  scratchblocks.loadLanguages({ ro: {
+    "commands": {
+      "LOOKS_SAY": "spune %1",
+      "MOTION_MOVESTEPS": "mergi %1 pași",
+      "CONTROL_FOREVER": "la infinit",
+      "CONTROL_IF": "dacă %1 atunci",
+      "CONTROL_ELSE": "altfel",
+      "CONTROL_REPEAT": "repetă %1",
+      "CONTROL_REPEATUNTIL": "repetă până când %1",
+      "DATA_SETVARIABLETO": "setează %1 la %2",
+      "DATA_CHANGEVARIABLEBY": "modifică %1 cu %2",
+      "OPERATORS_RANDOM": "alege aleator între %1 și %2",
+      "OPERATORS_AND": "%1 și %2",
+      "OPERATORS_OR": "%1 sau %2",
+      "OPERATORS_NOT": "nu %1",
+      "OPERATORS_JOIN": "alătură %1 %2",
+      "OPERATORS_LETTEROF": "litera %1 din %2",
+      "OPERATORS_LENGTH": "lungimea lui %1",
+      "OPERATORS_CONTAINS": "%1 conține %2 ?"
+    },
+    "dropdowns": {},
+    "ignorelt": [],
+    "soundEffects": ["înălțimea sunetului", "deplasare la stânga/dreapta"],
+    "microbitWhen": ["mutat", "scuturat", "sărit"],
+    "osis": ["alte scripturi pentru personaj"],
+    "definePrefix": ["defineste"],
+    "defineSuffix": [],
+    "palette": {"Motion": "Mișcare", "Looks": "Aspect", "Sound": "Sunet", "Events": "Evenimente", "Control": "Control", "Sensing": "Detectare", "Operators": "Operatori", "Variables": "Variabile", "My Blocks": "Blocurile mele"},
+    "math": ["modul", "partea întreagă", "rotunjire prin adaos", "radical", "sin", "cos", "tan", "asin", "acos", "atan", "ln", "log", "e ^", "10 ^"],
+    "aliases": {},
+    "name": "Română",
+    "percentTranslated": 100
+  } });
+  scratchblocks.renderMatching("pre.blocks", { style: "scratch3", languages: ["ro", "en"] });
+</script>
+</body>
+</html>

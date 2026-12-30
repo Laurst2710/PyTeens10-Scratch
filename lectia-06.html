@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecția 6: Exerciții cu operatori</title>
+<meta name="claude:search" content="Pagină de exerciții pentru elevi de 10 ani cu operatorii Python: aritmetici, de comparație, logici, pentru texte și funcții matematice. Include răspunsuri ascunse și o casetă Python rulabilă în browser.">
+<style>
+  :root {
+    --fundal: #f7f7fb;
+    --text: #1d1d1f;
+    --gri: #6b6b76;
+    --cadru: #d9d9e3;
+    --albastru: #3b6ea5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fundal);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .banner { background: #1b4f72; color: #ffffff; padding: 20px 16px; }
+  .banner-interior { max-width: 980px; margin: 0 auto; }
+  .banner small { opacity: 0.85; font-size: 14px; }
+  .banner h1 { margin: 4px 0 0; font-size: 26px; color: #ffffff; }
+  .pagina { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+  h2 { font-size: 20px; margin: 32px 0 12px; }
+  h3 { font-size: 17px; margin: 24px 0 8px; }
+  p { margin: 8px 0; }
+  .card-colorat {
+    background: #e8f0fb;
+    border-left: 4px solid var(--albastru);
+    color: var(--text);
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin: 12px 0;
+  }
+  .python {
+    background: #1e1e2e;
+    color: #f0f0f5;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 8px 0;
+    overflow-x: auto;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  table { width: 100%; border-collapse: collapse; background: #ffffff; border-radius: 10px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--cadru); vertical-align: top; }
+  th { background: #eef0f7; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eef0f7; padding: 1px 5px; border-radius: 4px; }
+  .exercitiu {
+    background: #ffffff;
+    border: 1px solid var(--cadru);
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 12px;
+  }
+  details {
+    margin-top: 10px;
+    background: #f7f7fb;
+    border: 1px solid var(--cadru);
+    border-radius: 8px;
+    padding: 8px 12px;
+  }
+  summary { cursor: pointer; font-weight: bold; }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--cadru);
+    background: #ffffff;
+    color: #1d1d1f !important;
+    cursor: pointer;
+  }
+  button:hover { background: #eef0f7; }
+  .doua-coloane { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 720px) { .doua-coloane { grid-template-columns: 1fr; } }
+  .eticheta { font-weight: bold; margin-bottom: 8px; font-size: 15px; }
+  .scratch { background: #ffffff; border: 1px solid var(--cadru); border-radius: 10px; padding: 16px; }
+  .spatiu { border: 2px dashed var(--cadru); border-radius: 10px; min-height: 120px; padding: 12px; color: var(--gri); background: #ffffff; }
+  .rezultat {
+    margin-top: 12px;
+    font-family: Consolas, "Courier New", monospace;
+    background: #f0f0f5;
+    padding: 10px;
+    border-radius: 6px;
+    min-height: 40px;
+    white-space: pre-wrap;
+  }
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <div class="banner-interior">
+    <small>PyTeens 10 - Python din Scratch 3.0</small>
+    <h1>Lecția 6: Exerciții cu operatori</h1>
+  </div>
+</div>
+
+<div class="pagina">
+
+
+  <h2>1. La ce folosim operatorii?</h2>
+  <div class="card-colorat">Operatorii fac calcule, compară valori și combină condiții. Îi folosim ori de câte ori programul trebuie să calculeze un rezultat sau să ia o decizie.</div>
+  <table>
+    <tr><th>Ce vrem să facem</th><th>Operatorul</th><th>Exemplu</th></tr>
+    <tr><td>Calculăm un punctaj sau un preț</td><td>+, -, *, /</td><td><code>puncte = puncte + 5</code></td></tr>
+    <tr><td>Verificăm dacă un număr este mai mare sau egal cu altul</td><td>&gt;, &lt;, ==</td><td><code>20 &gt; 50</code></td></tr>
+    <tr><td>Verificăm două condiții deodată</td><td>and, or, not</td><td><code>5 &gt; 3 and 2 &gt; 1</code></td></tr>
+    <tr><td>Lucrăm cu texte</td><td>+, len, în text</td><td><code>len(nume)</code></td></tr>
+    <tr><td>Calculăm rădăcini, rotunjiri, restul împărțirii</td><td>%, math</td><td><code>10 % 3</code></td></tr>
+  </table>
+
+  <h2>2. Exerciții</h2>
+  <p>Încercați întâi singuri. Răspunsul este ascuns sub fiecare exercițiu și îl puteți deschide când ați terminat.</p>
+
+  <div class="exercitiu">
+    <h3>Exercițiul 1</h3>
+    <p>Calculați <code>(7 + 5) * 2</code> și afișați rezultatul.</p>
+    <details>
+      <summary>Răspuns</summary>
+<pre class="python"># Calculăm expresia și o afișăm
+print((7 + 5) * 2)
+# Afișează 24</pre>
+    </details>
+  </div>
+
+  <div class="exercitiu">
+    <h3>Exercițiul 2</h3>
+    <p>Afișați <code>True</code> dacă 15 este mai mare decât 10.</p>
+    <details>
+      <summary>Răspuns</summary>
+<pre class="python"># Comparăm cele două numere
+print(15 &gt; 10)
+# Afișează True</pre>
+    </details>
+  </div>
+
+  <div class="exercitiu">
+    <h3>Exercițiul 3</h3>
+    <p>Un elev are 8 puncte. Adăugați 3 puncte și afișați punctajul nou.</p>
+    <details>
+      <summary>Răspuns</summary>
+<pre class="python"># Creăm variabila puncte cu valoarea de la început
+puncte = 8
+# Adunăm 3 puncte la valoarea veche
+puncte = puncte + 3
+# Afișăm punctajul nou
+print(puncte)
+# Afișează 11</pre>
+    </details>
+  </div>
+
+  <div class="exercitiu">
+    <h3>Exercițiul 4</h3>
+    <p>Afișați restul împărțirii lui 17 la 5.</p>
+    <details>
+      <summary>Răspuns</summary>
+<pre class="python"># Restul împărțirii se scrie cu semnul %
+print(17 % 5)
+# Afișează 2</pre>
+    </details>
+  </div>
+
+  <div class="exercitiu">
+    <h3>Exercițiul 5</h3>
+    <p>Afișați rezultatul verificării: 4 este egal cu 4 și 9 este mai mic decât 5.</p>
+    <details>
+      <summary>Răspuns</summary>
+<pre class="python"># Ambele condiții trebuie să fie adevărate
+print(4 == 4 and 9 &lt; 5)
+# Afișează False, deoarece 9 nu este mai mic decât 5</pre>
+    </details>
+  </div>
+
+  <div class="exercitiu">
+    <h3>Exercițiul 6</h3>
+    <p>Creați variabila <code>nume</code> cu valoarea <code>"Ana"</code> și afișați lungimea textului.</p>
+    <details>
+      <summary>Răspuns</summary>
+<pre class="python"># Textul este pus într-o variabilă
+nume = "Ana"
+# Afișăm câte litere are textul
+print(len(nume))
+# Afișează 3</pre>
+    </details>
+  </div>
+
+  <div class="exercitiu">
+    <h3>Exercițiul 7</h3>
+    <p>Afișați rădăcina pătrată a lui 16. Folosiți modulul <code>math</code>.</p>
+    <details>
+      <summary>Răspuns</summary>
+<pre class="python"># Importăm modulul math la începutul programului
+import math
+# Calculăm rădăcina pătrată a lui 16
+print(math.sqrt(16))
+# Afișează 4.0</pre>
+    </details>
+  </div>
+
+  <h2>Exerciții cu blocuri Scratch și cod Python</h2>
+  <p>Pentru fiecare exercițiu, în stânga aveți blocurile Scratch, iar în dreapta scrieți codul Python care face același lucru. Răspunsul este sub exercițiu.</p>
+
+  <h3>Variabile</h3>
+  <div class="exercitiu">
+    <p><strong>Exercițiul 1.1.</strong> Scrieți codul Python care creează variabila <code>scor</code>, o pune la 0, o mărește cu 5 și afișează valoarea.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+setează [scor v] la (0)
+modifică [scor v] cu (5)
+spune (scor v)
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <div class="spatiu"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Creăm variabila scor și îi dăm valoarea 0
+scor = 0
+# Mărim valoarea cu 5
+scor = scor + 5
+# Afișăm valoarea
+print(scor)
+# Afișează 5</pre>
+    </details>
+  </div>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 1.2.</strong> Scrieți codul Python care creează variabila <code>nume</code> cu valoarea <code>"Ana"</code> și o afișează.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+setează [nume v] la [Ana]
+spune (nume v)
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <div class="spatiu"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Creăm variabila nume și îi dăm textul Ana
+nume = "Ana"
+# Afișăm textul din variabilă
+print(nume)
+# Afișează Ana</pre>
+    </details>
+  </div>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 1.3.</strong> Scrieți codul Python care creează variabila <code>viteza</code> cu valoarea 3, o micșorează cu 1 și afișează valoarea.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+setează [viteza v] la (3)
+modifică [viteza v] cu (-1)
+spune (viteza v)
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <div class="spatiu"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Creăm variabila viteza cu valoarea 3
+viteza = 3
+# Scădem 1 din valoarea veche
+viteza = viteza - 1
+# Afișăm valoarea nouă
+print(viteza)
+# Afișează 2</pre>
+    </details>
+  </div>
+
+  <h3>Texte</h3>
+  <div class="exercitiu">
+    <p><strong>Exercițiul 2.1.</strong> Scrieți codul Python care unește textele <code>"Bună"</code> și <code>"ziua"</code> și afișează rezultatul.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+spune (alătură [Bună] [ziua])
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <div class="spatiu"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Semnul + unește două texte
+print("Bună" + "ziua")
+# Afișează Bunaziua</pre>
+    </details>
+  </div>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 2.2.</strong> Creează variabila <code>fruct</code> cu valoarea <code>"mar"</code> și afișează lungimea textului.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+setează [fruct v] la [mar]
+spune (lungimea lui (fruct v))
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <div class="spatiu"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Creăm variabila fruct
+fruct = "mar"
+# Afișăm câte litere are textul
+print(len(fruct))
+# Afișează 3</pre>
+    </details>
+  </div>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 2.3.</strong> Creează variabila <code>fruct</code> cu valoarea <code>"mar"</code> și afișează a doua literă.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+setează [fruct v] la [mar]
+spune (litera (2) din (fruct v))
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <div class="spatiu"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Creăm variabila fruct
+fruct = "mar"
+# A doua literă are poziția 1, pentru că Python numără de la 0
+print(fruct[1])
+# Afișează a</pre>
+    </details>
+  </div>
+
+  <h3>Operatori aritmetici</h3>
+  <div class="exercitiu">
+    <p><strong>Exercițiul 3.1.</strong> Scrieți codul Python care calculează <code>7 + 5</code> și afișează rezultatul.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+spune ((7) + (5))
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <div class="spatiu"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Calculăm suma și o afișăm
+print(7 + 5)
+# Afișează 12</pre>
+    </details>
+  </div>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 3.2.</strong> Scrieți codul Python care calculează <code>20 / 4</code> și afișează rezultatul. Observați ce afișează Python.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+spune ((20) / (4))
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <div class="spatiu"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Împărțirea cu / dă întotdeauna un număr cu zecimală
+print(20 / 4)
+# Afișează 5.0</pre>
+    </details>
+  </div>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 3.3.</strong> Scrieți codul Python care afișează restul împărțirii lui 17 la 5.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+spune ((17) mod (5))
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <div class="spatiu"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Semnul % dă restul împărțirii
+print(17 % 5)
+# Afișează 2</pre>
+    </details>
+  </div>
+
+  <h3>Comparații și logică</h3>
+  <div class="exercitiu">
+    <p><strong>Exercițiul 4.1.</strong> Scrieți codul Python care afișează rezultatul comparației: 12 este mai mare decât 10.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+spune &lt;(12) &gt; (10)&gt;
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <div class="spatiu"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Comparăm cele două numere
+print(12 &gt; 10)
+# Afișează True</pre>
+    </details>
+  </div>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 4.2.</strong> Scrieți codul Python care afișează rezultatul: 3 este egal cu 3 și 2 este mai mare decât 5.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+spune &lt;&lt;(3) = (3)&gt; și &lt;(2) &gt; (5)&gt;&gt;
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <div class="spatiu"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Ambele condiții trebuie să fie adevărate
+print(3 == 3 and 2 &gt; 5)
+# Afișează False, pentru că 2 nu este mai mare decât 5</pre>
+    </details>
+  </div>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 4.3.</strong> Scrieți codul Python care afișează negația comparației: nu este adevărat că 4 este mai mare decât 9.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+spune &lt;nu &lt;(4) &gt; (9)&gt;&gt;
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <div class="spatiu"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Cuvântul not inversează rezultatul
+print(not 4 &gt; 9)
+# Afișează True</pre>
+    </details>
+  </div>
+
+  <h3>Aleator și ordinea operațiilor</h3>
+  <div class="exercitiu">
+    <p><strong>Exercițiul 5.1.</strong> Scrieți codul Python care alege un număr întâmplător între 1 și 10 și îl afișează. Folosiți modulul <code>random</code>.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+spune (alege aleator între (1) și (10))
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <div class="spatiu"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Importăm modulul random la începutul programului
+import random
+# Alegem un număr între 1 și 10, inclusiv capetele
+numar = random.randint(1, 10)
+# Afișăm numărul ales
+print(numar)
+# Afișează un număr între 1 și 10, diferit de la o rulare la alta</pre>
+    </details>
+  </div>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 5.2.</strong> Scrieți codul Python care afișează rezultatul expresiei: 2 plus rezultatul lui 3 înmulțit cu 4.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+spune ((2) + ((3) * (4)))
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <div class="spatiu"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Înmulțirea se face înaintea adunării
+print(2 + 3 * 4)
+# Afișează 14</pre>
+    </details>
+  </div>
+
+  <div class="exercitiu">
+    <p><strong>Exercițiul 5.3.</strong> Scrieți codul Python care afișează rezultatul expresiei: suma lui 2 și 3, înmulțită cu 4.</p>
+    <div class="doua-coloane">
+      <div>
+        <div class="eticheta">Scratch</div>
+        <div class="scratch"><pre class="blocks">
+spune (((2) + (3)) * (4))
+</pre></div>
+      </div>
+      <div>
+        <div class="eticheta">Python: scrieți aici</div>
+        <div class="spatiu"></div>
+      </div>
+    </div>
+    <details><summary>Răspuns</summary>
+<pre class="python"># Parantezele fac întâi adunarea
+print((2 + 3) * 4)
+# Afișează 20</pre>
+    </details>
+  </div>
+
+  <h2>3. Scrieți și rulați codul</h2>
+  <p>Skulpt este un interpretor Python care rulează direct în browser. Scrieți în caseta de mai jos programul pentru unul dintre exerciții, apoi apăsați <strong>Rulează</strong>.</p>
+  <div class="exercitiu">
+    <textarea id="casetaCod" rows="7" style="width:100%;font-family:Consolas,'Courier New',monospace;font-size:15px;padding:10px;border:1px solid var(--cadru);border-radius:8px;"># Scrieți aici programul
+print((7 + 5) * 2)</textarea>
+    <p><button onclick="ruleazaCodul()">Rulează</button> <button onclick="revinoLaExemplu()">Revino la exemplu</button> <button onclick="copiazaCodul()">Copiază codul</button></p>
+    <div class="rezultat" id="iesireCod"></div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+  <script>
+    // Textul de la care pornim, ca să putem reveni la el
+    var exempluInitial = '# Scrieți aici programul\nprint((7 + 5) * 2)';
+    // Reține textul afișat de program, rând cu rând
+    var textIesireCod = [];
+
+    // Primește o bucată de text de la program și o adaugă la rezultat
+    function scrieIesireCod(bucataText) {
+      textIesireCod.push(bucataText);
+    }
+
+    // Citește modulele standard Python, într-o formă pe care o înțeleg Skulpt
+    function citesteFisierCod(numeFisier) {
+      if (Sk.builtinFiles === undefined || Sk.builtinFiles["files"][numeFisier] === undefined) {
+        throw new Error("Lipsește modulul " + numeFisier);
+      }
+      return Sk.builtinFiles["files"][numeFisier];
+    }
+
+    // Rulează codul scris în casetă și afișează rezultatul sau eroarea
+    function ruleazaCodul() {
+      var codScris = document.getElementById("casetaCod").value;
+      var casetaIesire = document.getElementById("iesireCod");
+      textIesireCod = [];
+      Sk.configure({
+        output: scrieIesireCod,
+        read: citesteFisierCod,
+        python3: true
+      });
+      Sk.misceval.asyncToPromise(function () {
+        return Sk.importMainWithBody("<stdin>", false, codScris, true);
+      }).then(function () {
+        casetaIesire.textContent = textIesireCod.join("");
+      }).catch(function (eroareCod) {
+        casetaIesire.textContent = "Eroare: " + eroareCod.toString();
+      });
+    }
+
+    // Copiază textul din casetă în clipboard, ca elevul să-l lipească în Thonny
+    function copiazaCodul() {
+      var codDeCopiat = document.getElementById("casetaCod").value;
+      var mesajCopiere = document.getElementById("iesireCod");
+      navigator.clipboard.writeText(codDeCopiat).then(function () {
+        mesajCopiere.textContent = "Codul a fost copiat. Lipiți-l în Thonny.";
+      }).catch(function () {
+        mesajCopiere.textContent = "Nu s-a putut copia automat. Selectați textul din casetă și copiați-l manual.";
+      });
+    }
+
+    // Pune în casetă exemplul inițial
+    function revinoLaExemplu() {
+      document.getElementById("casetaCod").value = exempluInitial;
+      document.getElementById("iesireCod").textContent = "";
+    }
+  </script>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/scratchblocks@3.6.4/build/scratchblocks.min.js"></script>
+<script>
+  // Traducerea în română a blocurilor, din scratchblocks 3.6.4, inclusă în pagină
+  scratchblocks.loadLanguages({ ro: {
+    "commands": {
+      "EVENT_WHENFLAGCLICKED": "când se dă click pe @greenFlag",
+      "LOOKS_SAYFORSECS": "spune %1 pentru %2 secunde",
+      "LOOKS_SAY": "spune %1",
+      "MOTION_MOVESTEPS": "mergi %1 pași",
+      "CONTROL_FOREVER": "la infinit",
+      "CONTROL_IF": "dacă %1 atunci",
+      "CONTROL_ELSE": "altfel",
+      "CONTROL_REPEAT": "repetă %1",
+      "CONTROL_REPEATUNTIL": "repetă până când %1",
+      "DATA_SETVARIABLETO": "setează %1 la %2",
+      "DATA_CHANGEVARIABLEBY": "modifică %1 cu %2",
+      "SENSING_ASKANDWAIT": "întreabă %1 și așteaptă",
+      "OPERATORS_RANDOM": "alege aleator între %1 și %2",
+      "OPERATORS_AND": "%1 și %2",
+      "OPERATORS_OR": "%1 sau %2",
+      "OPERATORS_NOT": "nu %1",
+      "OPERATORS_JOIN": "alătură %1 %2",
+      "OPERATORS_LETTEROF": "litera %1 din %2",
+      "OPERATORS_LENGTH": "lungimea lui %1",
+      "OPERATORS_CONTAINS": "%1 conține %2 ?"
+    },
+    "dropdowns": {},
+    "ignorelt": [],
+    "soundEffects": ["înălțimea sunetului", "deplasare la stânga/dreapta"],
+    "microbitWhen": ["mutat", "scuturat", "sărit"],
+    "osis": ["alte scripturi pentru personaj"],
+    "definePrefix": ["defineste"],
+    "defineSuffix": [],
+    "palette": {"Motion": "Mișcare", "Looks": "Aspect", "Sound": "Sunet", "Events": "Evenimente", "Control": "Control", "Sensing": "Detectare", "Operators": "Operatori", "Variables": "Variabile", "My Blocks": "Blocurile mele"},
+    "math": ["modul", "partea întreagă", "rotunjire prin adaos", "radical", "sin", "cos", "tan", "asin", "acos", "atan", "ln", "log", "e ^", "10 ^"],
+    "aliases": {"când se face click pe stegulețul verde": "EVENT_WHENFLAGCLICKED"},
+    "name": "Română",
+    "percentTranslated": 100
+  } });
+  scratchblocks.renderMatching("pre.blocks", { style: "scratch3", languages: ["ro", "en"] });
+</script>
+</body>
+</html>
