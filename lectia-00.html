@@ -105,6 +105,66 @@
     padding: 1px 6px;
     background: #f8f9f9;
   }
+  /* Stiluri pentru exerciții, quiz și caseta de cod */
+  .python {
+    background: #1e1e2e;
+    color: #f0f0f5;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 0;
+    overflow-x: auto;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .comentariu { color: #8b949e;
+  }
+  .sir { color: #a6e3a1;
+  }
+  .exercitiu {
+    background: #ffffff;
+    border: 1px solid var(--cadru);
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 12px;
+  }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--cadru);
+    background: #ffffff;
+    cursor: pointer;
+  }
+  button { color: #1d1d1f !important;
+  }
+  .quiz label {
+    display: block;
+    border: 1px solid var(--cadru);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 6px 0;
+    cursor: pointer;
+    background: #ffffff;
+  }
+  .quiz label:hover { background: var(--albastru-deschis);
+  }
+  .quiz input[type="radio"] {
+    transform: scale(1.4);
+    margin-right: 10px;
+    accent-color: var(--albastru);
+  }
+  button:hover { background: #eef0f7;
+  }
+  .rezultat {
+    margin-top: 12px;
+    font-family: Consolas, "Courier New", monospace;
+    background: #f0f0f5;
+    padding: 10px;
+    border-radius: 6px;
+    min-height: 40px;
+    white-space: pre-wrap;
+  }
 </style>
 </head>
 <body>
@@ -120,21 +180,6 @@
 
   <div class="obiectiv">
     <p><strong>Obiectivul lecției.</strong> Până la finalul lecției, veți instala Thonny, veți recunoaște zonele ferestrei și veți găsi meniurile principale. Veți rula primul program.</p>
-  </div>
-
-  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:20px 0;">
-    <div style="text-align:center;">
-
-      <p><strong>Bufi</strong> explică lucrurile noi și arată cum se scrie codul. Îl veți întâlni și în editorul Thonny.</p>
-    </div>
-    <div style="text-align:center;">
-
-      <p><strong>Veve</strong> vă încurajează la exerciții și vă provoacă să rezolvați problemele.</p>
-    </div>
-    <div style="text-align:center;">
-
-      <p><strong>Țepi</strong> caută erorile. Când programul nu merge, Țepi vă arată unde să priviți.</p>
-    </div>
   </div>
 
   <h2>1. Ce este Thonny</h2>
@@ -190,9 +235,127 @@ print(<span class="sir">"Bună ziua!"</span>)</pre>
     <li>Salvați programul din <strong>File</strong>, apoi <strong>Save as</strong>, cu extensia <code>.py</code>.</li>
   </ol>
 
-  <div class="notita">
-    <p>Pagina cu exerciții pentru această lecție va fi făcută separat.</p>
+  <h2>6. Exercițiu</h2>
+  <div class="exercitiu">
+    <p>Scrieți în editorul Thonny programul de mai jos, apoi apăsați <kbd>F5</kbd>. Rezultatul din shell trebuie să fie exact ca cel afișat aici.</p>
+<pre class="python"><span class="comentariu"># Afișăm două linii</span>
+print(<span class="sir">"Prima mea linie"</span>)
+print(<span class="sir">"A doua linie"</span>)</pre>
+    <p>Rezultatul corect este:</p>
+    <div class="rezultat">Prima mea linie
+A doua linie</div>
   </div>
+
+  <h2>7. Quiz</h2>
+  <div class="exercitiu quiz">
+    <p class="intro">Alegeți un singur răspuns pentru fiecare întrebare, făcând clic pe variantă.</p>
+    <p><strong>1.</strong> Unde scrieți programul în Thonny? <em>(Faceți clic pe varianta corectă.)</em></p>
+    <label><input type="radio" name="intrebarea1" value="a"> Shell-ul</label><br>
+    <label><input type="radio" name="intrebarea1" value="b"> Editorul</label><br>
+    <label><input type="radio" name="intrebarea1" value="c"> Panoul de variabile</label>
+
+    <p><strong>2.</strong> Ce afișează Shell-ul? <em>(Faceți clic pe varianta corectă.)</em></p>
+    <label><input type="radio" name="intrebarea2" value="a"> Textul programului</label><br>
+    <label><input type="radio" name="intrebarea2" value="b"> Rezultatele și erorile</label><br>
+    <label><input type="radio" name="intrebarea2" value="c"> Lista lecțiilor</label>
+
+    <p><strong>3.</strong> Ce tastă rulează programul în Thonny? <em>(Faceți clic pe varianta corectă.)</em></p>
+    <label><input type="radio" name="intrebarea3" value="a"> F5</label><br>
+    <label><input type="radio" name="intrebarea3" value="b"> F1</label><br>
+    <label><input type="radio" name="intrebarea3" value="c"> Esc</label>
+
+    <p><strong>4.</strong> Ce este Thonny? <em>(Faceți clic pe varianta corectă.)</em></p>
+    <label><input type="radio" name="intrebarea4" value="a"> Un joc</label><br>
+    <label><input type="radio" name="intrebarea4" value="b"> Un mediu de programare</label><br>
+    <label><input type="radio" name="intrebarea4" value="c"> Un browser</label>
+
+    <p><button onclick="verificaQuiz()">Verifică răspunsurile</button></p>
+    <div class="rezultat" id="rezultatQuiz"></div>
+  </div>
+
+  <h2>8. Scrieți și rulați codul</h2>
+  <p>Skulpt este un interpretor Python care rulează direct în browser. Nu trebuie instalat nimic: scrieți programul în caseta de mai jos, apoi apăsați <strong>Rulează</strong>. Rezultatul apare sub casetă.</p>
+  <p>Dacă vreți să continuați în Thonny, copiați textul din casetă și lipiți-l în editorul Thonny. Acolo rulați programul cu butonul Run sau cu tasta F5.</p>
+  <p>Skulpt nu are toate bibliotecile Python. Pentru biblioteci externe folosiți Thonny.</p>
+  <div class="exercitiu">
+    <textarea id="casetaCod" rows="7" style="width:100%;font-family:Consolas,'Courier New',monospace;font-size:15px;padding:10px;border:1px solid var(--cadru);border-radius:8px;"># Scrieți aici programul
+print("Bună ziua!")</textarea>
+    <p><button onclick="ruleazaCodul()">Rulează</button> <button onclick="revinoLaExemplu()">Revino la exemplu</button> <button onclick="copiazaCodul()">Copiază codul</button></p>
+    <div class="rezultat" id="iesireCod"></div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+  <script>
+    // Textul de la care pornim, ca să putem reveni la el
+    var exempluInitial = '# Scrieți aici programul\nprint("Bună ziua!")';
+    // Reține textul afișat de program, rând cu rând
+    var textIesireCod = [];
+
+    // Primește o bucată de text de la program și o adaugă la rezultat
+    function scrieIesireCod(bucataText) {
+      textIesireCod.push(bucataText);
+    }
+
+    // Citește modulele standard Python, într-o formă pe care o înțeleg Skulpt
+    function citesteFisierCod(numeFisier) {
+      if (Sk.builtinFiles === undefined || Sk.builtinFiles["files"][numeFisier] === undefined) {
+        throw new Error("Lipsește modulul " + numeFisier);
+      }
+      return Sk.builtinFiles["files"][numeFisier];
+    }
+
+    // Rulează codul scris în casetă și afișează rezultatul sau eroarea
+    function ruleazaCodul() {
+      var codScris = document.getElementById("casetaCod").value;
+      var casetaIesire = document.getElementById("iesireCod");
+      textIesireCod = [];
+      Sk.configure({
+        output: scrieIesireCod,
+        read: citesteFisierCod,
+        python3: true
+      });
+      Sk.misceval.asyncToPromise(function () {
+        return Sk.importMainWithBody("<stdin>", false, codScris, true);
+      }).then(function () {
+        casetaIesire.textContent = textIesireCod.join("");
+      }).catch(function (eroareCod) {
+        casetaIesire.textContent = "Eroare: " + eroareCod.toString();
+      });
+    }
+
+    // Copiază textul din casetă în clipboard, ca elevul să-l lipească în Thonny
+    function copiazaCodul() {
+      var codDeCopiat = document.getElementById("casetaCod").value;
+      var mesajCopiere = document.getElementById("iesireCod");
+      navigator.clipboard.writeText(codDeCopiat).then(function () {
+        mesajCopiere.textContent = "Codul a fost copiat. Lipiți-l în Thonny.";
+      }).catch(function () {
+        mesajCopiere.textContent = "Nu s-a putut copia automat. Selectați textul din casetă și copiați-l manual.";
+      });
+    }
+
+    // Pune în casetă exemplul inițial
+    function revinoLaExemplu() {
+      document.getElementById("casetaCod").value = exempluInitial;
+      document.getElementById("iesireCod").textContent = "";
+    }
+  </script>
+
+
+<script>
+  // Verifică răspunsurile selectate și numără câte sunt corecte
+  function verificaQuiz() {
+    var raspunsuriCorecte = { intrebarea1: "b", intrebarea2: "b", intrebarea3: "a", intrebarea4: "b" };
+    var numarCorecte = 0;
+    for (var numeIntrebare in raspunsuriCorecte) {
+      var raspunsSelectat = document.querySelector('input[name="' + numeIntrebare + '"]:checked');
+      if (raspunsSelectat && raspunsSelectat.value === raspunsuriCorecte[numeIntrebare]) {
+        numarCorecte = numarCorecte + 1;
+      }
+    }
+    document.getElementById("rezultatQuiz").textContent = "Ați răspuns corect la " + numarCorecte + " din 4 întrebări.";
+  }
+</script>
 
 </div>
 </body>

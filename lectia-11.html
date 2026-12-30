@@ -30,6 +30,36 @@
   textarea { width: 100%; min-height: 120px; font-family: Consolas, monospace; font-size: 15px; border: 1px solid var(--cadru); border-radius: 8px; padding: 10px; box-sizing: border-box; background: #ffffff; }
   .iesire { background: #1e1e1e; color: #e6e6e6; font-family: Consolas, monospace; font-size: 15px; border-radius: 8px; padding: 12px; min-height: 40px; white-space: pre-wrap; margin-top: 6px; }
   .desen { border: 1px solid var(--cadru); border-radius: 8px; background: #ffffff; min-height: 300px; margin-top: 8px; overflow: hidden; }
+  /* Stiluri pentru exerciții și quiz, la fel ca în celelalte lecții */
+  .comentariu { color: #8b949e;
+  }
+  .sir { color: #a6e3a1;
+  }
+  .quiz label {
+    display: block;
+    border: 1px solid var(--cadru);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 6px 0;
+    cursor: pointer;
+    background: #ffffff;
+  }
+  .quiz label:hover { background: var(--albastru-deschis);
+  }
+  .quiz input[type="radio"] {
+    transform: scale(1.4);
+    margin-right: 10px;
+    accent-color: var(--albastru);
+  }
+  .rezultat {
+    margin-top: 12px;
+    font-family: Consolas, "Courier New", monospace;
+    background: #f0f0f5;
+    padding: 10px;
+    border-radius: 6px;
+    min-height: 40px;
+    white-space: pre-wrap;
+  }
 </style>
 </head>
 <body>
@@ -230,7 +260,30 @@ for latura in range(4):
     </details>
   </div>
 
-  <h2>4. Scrieți și rulați codul</h2>
+  <h2>4. Quiz</h2>
+  <div class="exercitiu quiz">
+    <p class="intro">Alegeți un singur răspuns pentru fiecare întrebare, făcând clic pe variantă.</p>
+    <p><strong>1.</strong> Ce comandă ridică stiloul? <em>(Faceți clic pe varianta corectă.)</em></p>
+    <label><input type="radio" name="intrebarea1" value="a"> penup()</label><br>
+    <label><input type="radio" name="intrebarea1" value="b"> pendown()</label><br>
+    <label><input type="radio" name="intrebarea1" value="c"> clear()</label>
+    <p><strong>2.</strong> Ce face <code>turtle.stamp()</code>? <em>(Faceți clic pe varianta corectă.)</em></p>
+    <label><input type="radio" name="intrebarea2" value="a"> Lasă o ștampilă a țestoasei</label><br>
+    <label><input type="radio" name="intrebarea2" value="b"> Șterge desenul</label><br>
+    <label><input type="radio" name="intrebarea2" value="c"> Schimbă culoarea</label>
+    <p><strong>3.</strong> Ce face <code>turtle.clear()</code>? <em>(Faceți clic pe varianta corectă.)</em></p>
+    <label><input type="radio" name="intrebarea3" value="a"> Mărește grosimea liniei</label><br>
+    <label><input type="radio" name="intrebarea3" value="b"> Ridică stiloul</label><br>
+    <label><input type="radio" name="intrebarea3" value="c"> Șterge desenul</label>
+    <p><strong>4.</strong> Ce face <code>turtle.pensize(3)</code>? <em>(Faceți clic pe varianta corectă.)</em></p>
+    <label><input type="radio" name="intrebarea4" value="a"> Schimbă grosimea liniei</label><br>
+    <label><input type="radio" name="intrebarea4" value="b"> Mută țestoasa</label><br>
+    <label><input type="radio" name="intrebarea4" value="c"> Rotește țestoasa</label>
+    <p><button onclick="verificaQuiz()">Verifică răspunsurile</button></p>
+    <div class="rezultat" id="rezultatQuiz"></div>
+  </div>
+
+  <h2>5. Scrieți și rulați codul</h2>
   <p>Modificați codul din caseta de mai jos și apăsați butonul. Încercați să schimbați numărul de pași sau culoarea.</p>
   <textarea id="casetaCod"># Importăm clasa Turtle
 from turtle import Turtle
@@ -333,6 +386,21 @@ for latura in range(4):
     "percentTranslated": 100
   } });
   scratchblocks.renderMatching("pre.blocks", { style: "scratch3", languages: ["ro", "en"] });
+</script>
+
+<script>
+  // Verifică răspunsurile selectate și numără câte sunt corecte
+  function verificaQuiz() {
+    var raspunsuriCorecte = { intrebarea1: "a", intrebarea2: "a", intrebarea3: "c", intrebarea4: "a" };
+    var numarCorecte = 0;
+    for (var numeIntrebare in raspunsuriCorecte) {
+      var raspunsSelectat = document.querySelector('input[name="' + numeIntrebare + '"]:checked');
+      if (raspunsSelectat && raspunsSelectat.value === raspunsuriCorecte[numeIntrebare]) {
+        numarCorecte = numarCorecte + 1;
+      }
+    }
+    document.getElementById("rezultatQuiz").textContent = "Ați răspuns corect la " + numarCorecte + " din 4 întrebări.";
+  }
 </script>
 </body>
 </html>
