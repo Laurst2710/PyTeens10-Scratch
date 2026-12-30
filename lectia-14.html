@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecția 14: Exerciții cu liste</title>
+<meta name="claude:search" content="Lecția 14 cu exerciții pe liste în Python: lungime, acces la elemente, adăugare și parcurgere.">
+<style>
+  .banner { background: #1b4f72; color: #ffffff; padding: 20px 16px; }
+  .banner-interior { max-width: 980px; margin: 0 auto; }
+  .banner small { opacity: 0.85; font-size: 14px; }
+  .banner h1 { margin: 4px 0 0; font-size: 26px; color: #ffffff; }
+  :root {
+    --fundal: #f7f7fb;
+    --text: #1d1d1f;
+    --gri: #6b6b76;
+    --cadru: #d9d9e3;
+    --albastru: #3b6ea5;
+    --verde: #2e8b57;
+    --galben: #e6a700;
+    --mov: #7a4fd1;
+    --portocaliu: #d9822b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fundal);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .pagina { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 32px 0 12px; }
+  p { margin: 8px 0; }
+  .intro { color: var(--gri); }
+  .doua-coloane {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 720px) {
+    .doua-coloane { grid-template-columns: 1fr; }
+  }
+  .eticheta {
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 15px;
+  }
+  .scratch {
+    background: #ffffff;
+    border: 1px solid var(--cadru);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .bloc {
+    display: inline-block;
+    color: #ffffff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin: 4px 0;
+    font-size: 15px;
+  }
+  .bloc-eveniment { background: var(--galben); color: #1d1d1f; border-radius: 14px 14px 8px 8px; }
+  .bloc-aspect { background: var(--mov); }
+  .bloc-miscare { background: var(--albastru); }
+  .python {
+    background: #1e1e2e;
+    color: #f0f0f5;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 0;
+    overflow-x: auto;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .comentariu { color: #8b949e; }
+  .sir { color: #a6e3a1; }
+  .card-colorat {
+    background: #e8f0fb;
+    border-left: 4px solid var(--albastru);
+    color: var(--text);
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin: 12px 0;
+  }
+  .atentie {
+    background: #fff4d6;
+    border-left: 4px solid var(--portocaliu);
+    padding: 12px 14px;
+    border-radius: 6px;
+    margin: 12px 0;
+  }
+  .corect {
+    background: #e6f4ea;
+    border-left: 4px solid var(--verde);
+    padding: 12px 14px;
+    border-radius: 6px;
+    margin: 12px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--cadru);
+    vertical-align: top;
+  }
+  th { background: #eef0f7; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    background: #eef0f7;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .exercitiu {
+    background: #ffffff;
+    border: 1px solid var(--cadru);
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 12px;
+  }
+  button {
+    font-size: 15px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--cadru);
+    background: #ffffff;
+    cursor: pointer;
+  }
+  button { color: #1d1d1f !important; }
+  /* Variantele de răspuns din quiz: cadru vizibil, clic pe tot rândul, cerc mai mare */
+  .quiz label {
+    display: block;
+    border: 1px solid var(--cadru);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 6px 0;
+    cursor: pointer;
+    background: #ffffff;
+  }
+  .quiz label:hover { background: var(--albastru-deschis); }
+  .quiz input[type="radio"] {
+    transform: scale(1.4);
+    margin-right: 10px;
+    accent-color: var(--albastru);
+  }
+  button:hover { background: #eef0f7; }
+  .rezultat {
+    margin-top: 12px;
+    font-family: Consolas, "Courier New", monospace;
+    background: #f0f0f5;
+    padding: 10px;
+    border-radius: 6px;
+    min-height: 40px;
+    white-space: pre-wrap;
+  }
+  /* Textul comentariilor Scratch trebuie să fie negru pe fundalul galben */
+  .sb3-comment-label, .sb-comment-label, .sb3-comment-label text, .sb-comment-label text {
+    fill: #000000 !important;
+    color: #000000 !important;
+  }
+</style>
+</head>
+<body>
+<div class="banner">
+  <div class="banner-interior">
+    <small>PyTeens 10 - Python din Scratch 3.0</small>
+    <h1>Lecția 14: Exerciții cu liste</h1>
+  </div>
+</div>
+<div class="pagina">
+  <div class="card-colorat">
+    <img src="img/bufi.png" alt="Bufi" style="float:right;width:90px;margin:0 0 8px 12px;">În această lecție exersați listele din lecția 13: lungimea, accesul la elemente, adăugarea și parcurgerea.</div>
+
+<h2>1. Exerciții cu lungimea și accesul la elemente</h2>
+
+  <p>Lungimea se află cu <code>len</code>, iar accesul la un element se face cu indexul lui, care începe de la 0.</p>
+
+<div class="doua-coloane">
+    <div>
+      <div class="eticheta">Scratch</div>
+      <div class="scratch"><pre class="blocks">
+adaugă [4] la [numere v]
+adaugă [9] la [numere v]
+adaugă [1] la [numere v]
+spune (lungimea lui [numere v])
+spune ((element (1) din [numere v]) + (element (3) din [numere v]))
+</pre></div>
+    </div>
+    <div>
+      <div class="eticheta">Python</div>
+<pre class="python"># Lista de numere
+numere = [4, 9, 1]
+# Afișăm lungimea listei
+print(len(numere))
+# Afișăm primul și ultimul element
+print(numere[0] + numere[2])</pre>
+    </div>
+  </div>
+
+<h2>2. Exerciții cu parcurgerea</h2>
+
+  <p>Pentru a afișa fiecare element dublat, parcurgeți lista cu <code>for</code>.</p>
+
+<div class="doua-coloane">
+    <div>
+      <div class="eticheta">Scratch</div>
+      <div class="scratch"><pre class="blocks">
+adaugă [1] la [numere v]
+adaugă [2] la [numere v]
+adaugă [3] la [numere v]
+setează [contor v] la (1)
+repetă (lungimea lui [numere v])
+  spune ((element (contor) din [numere v]) * (2))
+  modifică [contor v] cu (1)
+end
+</pre></div>
+    </div>
+    <div>
+      <div class="eticheta">Python</div>
+<pre class="python"># Lista de numere
+numere = [1, 2, 3]
+# Parcurgem fiecare număr
+for numar in numere:
+    # Afișăm dublul fiecărui număr
+    print(numar * 2)</pre>
+    </div>
+  </div>
+
+  <h2>3. Exercițiu</h2>
+  <div class="exercitiu">
+    <img src="img/veve.png" alt="Veve" style="display:block;margin:8px auto;width:100px;">
+    <p>Pentru lista de numere de mai jos, afișați suma lor.</p>
+<div class="doua-coloane">
+    <div>
+      <div class="eticheta">Scratch</div>
+      <div class="scratch"><pre class="blocks">
+adaugă [3] la [numere v]
+adaugă [8] la [numere v]
+adaugă [5] la [numere v]
+setează [suma v] la (0)
+setează [contor v] la (1)
+repetă (lungimea lui [numere v])
+  modifică [suma v] cu (element (contor) din [numere v])
+  modifică [contor v] cu (1)
+end
+spune (suma)
+</pre></div>
+    </div>
+    <div>
+      <div class="eticheta">Python</div>
+<pre class="python"># Lista de numere
+numere = [3, 8, 5]
+# Pornim suma de la 0
+suma = 0
+# Adunăm fiecare număr la sumă
+for numar in numere:
+    suma = suma + numar
+# Afișăm suma
+print(suma)</pre>
+    </div>
+  </div>
+    <p>Rezultatul corect este:</p>
+    <div class="rezultat">16</div>
+  </div>
+
+  <h2>4. Quiz</h2>
+  <div class="exercitiu quiz">
+    <img src="img/tepi.png" alt="Țepi" style="display:block;margin:8px auto;width:100px;">
+    <p class="intro">Alegeți un singur răspuns pentru fiecare întrebare, făcând clic pe variantă.</p>
+    <p><strong>1.</strong> Ce afișează <code>print(len([5, 8, 2]))</code>? <em>(Faceți clic pe varianta corectă.)</em></p>
+    <label><input type="radio" name="intrebarea1" value="a"> 2</label><br>
+    <label><input type="radio" name="intrebarea1" value="b"> 3</label><br>
+    <label><input type="radio" name="intrebarea1" value="c"> 5</label>
+    <p><strong>2.</strong> Ce afișează <code>numere = [4, 9, 1]</code> și <code>print(numere[0] + numere[2])</code>? <em>(Faceți clic pe varianta corectă.)</em></p>
+    <label><input type="radio" name="intrebarea2" value="a"> 5</label><br>
+    <label><input type="radio" name="intrebarea2" value="b"> 10</label><br>
+    <label><input type="radio" name="intrebarea2" value="c"> 13</label>
+    <p><strong>3.</strong> Ce face <code>numere.append(7)</code> pe lista <code>[1, 2]</code>? <em>(Faceți clic pe varianta corectă.)</em></p>
+    <label><input type="radio" name="intrebarea3" value="a"> Lista devine [1, 2, 7]</label><br>
+    <label><input type="radio" name="intrebarea3" value="b"> Lista devine [7, 1, 2]</label><br>
+    <label><input type="radio" name="intrebarea3" value="c"> Lista nu se schimbă</label>
+    <p><strong>4.</strong> Ce afișează <code>for x in [1, 2, 3]: print(x * 2)</code>? <em>(Faceți clic pe varianta corectă.)</em></p>
+    <label><input type="radio" name="intrebarea4" value="a"> 2, 4, 6, fiecare pe un rând</label><br>
+    <label><input type="radio" name="intrebarea4" value="b"> 1, 2, 3, fiecare pe un rând</label><br>
+    <label><input type="radio" name="intrebarea4" value="c"> 6</label>
+    <p><button onclick="verificaQuiz()">Verifică răspunsurile</button></p>
+    <div class="rezultat" id="rezultatQuiz"></div>
+  </div>
+
+  <h2>5. Scrieți și rulați codul</h2>
+  <p>Skulpt este un interpretor Python care rulează direct în browser. Nu trebuie instalat nimic: scrieți programul în caseta de mai jos, apoi apăsați <strong>Rulează</strong>. Rezultatul apare sub casetă.</p>
+  <p>Dacă vreți să continuați în Thonny, copiați textul din casetă și lipiți-l în editorul Thonny. Acolo rulați programul cu butonul Run sau cu tasta F5.</p>
+  <p>Skulpt nu are toate bibliotecile Python. Pentru biblioteci externe folosiți Thonny.</p>
+  <div class="exercitiu">
+    <textarea id="casetaCod" rows="7" style="width:100%;font-family:Consolas,'Courier New',monospace;font-size:15px;padding:10px;border:1px solid var(--cadru);border-radius:8px;"># Scrieți aici programul
+print("Bună ziua!")</textarea>
+    <p><button onclick="ruleazaCodul()">Rulează</button> <button onclick="revinoLaExemplu()">Revino la exemplu</button> <button onclick="copiazaCodul()">Copiază codul</button></p>
+    <div class="rezultat" id="iesireCod"></div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+  <script>
+    // Textul de la care pornim, ca să putem reveni la el
+    var exempluInitial = '# Scrieți aici programul\nprint("Bună ziua!")';
+    // Reține textul afișat de program, rând cu rând
+    var textIesireCod = [];
+
+    // Primește o bucată de text de la program și o adaugă la rezultat
+    function scrieIesireCod(bucataText) {
+      textIesireCod.push(bucataText);
+    }
+
+    // Citește modulele standard Python, într-o formă pe care o înțeleg Skulpt
+    function citesteFisierCod(numeFisier) {
+      if (Sk.builtinFiles === undefined || Sk.builtinFiles["files"][numeFisier] === undefined) {
+        throw new Error("Lipsește modulul " + numeFisier);
+      }
+      return Sk.builtinFiles["files"][numeFisier];
+    }
+
+    // Rulează codul scris în casetă și afișează rezultatul sau eroarea
+    function ruleazaCodul() {
+      var codScris = document.getElementById("casetaCod").value;
+      var casetaIesire = document.getElementById("iesireCod");
+      textIesireCod = [];
+      Sk.configure({
+        output: scrieIesireCod,
+        read: citesteFisierCod,
+        python3: true
+      });
+      Sk.misceval.asyncToPromise(function () {
+        return Sk.importMainWithBody("<stdin>", false, codScris, true);
+      }).then(function () {
+        casetaIesire.textContent = textIesireCod.join("");
+      }).catch(function (eroareCod) {
+        casetaIesire.textContent = "Eroare: " + eroareCod.toString();
+      });
+    }
+
+    // Copiază textul din casetă în clipboard, ca elevul să-l lipească în Thonny
+    function copiazaCodul() {
+      var codDeCopiat = document.getElementById("casetaCod").value;
+      var mesajCopiere = document.getElementById("iesireCod");
+      navigator.clipboard.writeText(codDeCopiat).then(function () {
+        mesajCopiere.textContent = "Codul a fost copiat. Lipiți-l în Thonny.";
+      }).catch(function () {
+        mesajCopiere.textContent = "Nu s-a putut copia automat. Selectați textul din casetă și copiați-l manual.";
+      });
+    }
+
+    // Pune în casetă exemplul inițial
+    function revinoLaExemplu() {
+      document.getElementById("casetaCod").value = exempluInitial;
+      document.getElementById("iesireCod").textContent = "";
+    }
+  </script>
+
+
+<script>
+  // Verifică răspunsurile selectate și numără câte sunt corecte
+  function verificaQuiz() {
+    var raspunsuriCorecte = { intrebarea1: "b", intrebarea2: "a", intrebarea3: "a", intrebarea4: "a" };
+    var numarCorecte = 0;
+    for (var numeIntrebare in raspunsuriCorecte) {
+      var raspunsSelectat = document.querySelector('input[name="' + numeIntrebare + '"]:checked');
+      if (raspunsSelectat && raspunsSelectat.value === raspunsuriCorecte[numeIntrebare]) {
+        numarCorecte = numarCorecte + 1;
+      }
+    }
+    document.getElementById("rezultatQuiz").textContent = "Ați răspuns corect la " + numarCorecte + " din 4 întrebări.";
+  }
+</script>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/scratchblocks@3.6.4/build/scratchblocks.min.js"></script>
+<script>
+  // Traducerea în română a blocurilor scratchblocks (fișierul ro.json din scratchblocks 3.6.4)
+  scratchblocks.loadLanguages({ ro: {"commands": {"MOTION_MOVESTEPS": "mergi %1 pași", "MOTION_TURNRIGHT": "rotește-te @turnRight %1 grade", "MOTION_TURNLEFT": "rotește-te @turnLeft %1 grade", "MOTION_POINTINDIRECTION": "orientează-te în direcția %1", "MOTION_POINTTOWARDS": "orientează-te spre %1", "MOTION_GOTOXY": "mergi la x %1 y: %2", "MOTION_GOTO": "mergi la %1", "MOTION_GLIDESECSTOXY": "glisează în %1 secunde la x: %2 y: %3", "MOTION_GLIDETO": "glisează în %1 secunde la %2", "MOTION_CHANGEXBY": "modifică x cu %1", "MOTION_SETX": "setează x la %1", "MOTION_CHANGEYBY": "modifică y cu %1", "MOTION_SETY": "setează y la %1", "MOTION_SETROTATIONSTYLE": "setează stilul de rotație %1", "LOOKS_SAYFORSECS": "spune %1 pentru %2 secunde", "LOOKS_SAY": "spune %1", "LOOKS_THINKFORSECS": "gândește %1 pentru %2 secunde", "LOOKS_THINK": "gândește %1", "LOOKS_SHOW": "arată", "LOOKS_HIDE": "ascunde", "LOOKS_SWITCHCOSTUMETO": "schimbă costumul la %1", "LOOKS_NEXTCOSTUME": "costumul următor", "LOOKS_NEXTBACKDROP_BLOCK": "decorul următor", "LOOKS_SWITCHBACKDROPTO": "schimbă decorul la %1", "LOOKS_SWITCHBACKDROPTOANDWAIT": "schimbă decorul la %1 și așteaptă", "LOOKS_CHANGEEFFECTBY": "modifică efectul %1 cu %2", "LOOKS_SETEFFECTTO": "setează efectul %1 la %2", "LOOKS_CLEARGRAPHICEFFECTS": "anulează efectele grafice", "LOOKS_CHANGESIZEBY": "modifică mărimea cu %1", "LOOKS_SETSIZETO": "setează mărimea la %1 %", "LOOKS_GOTOFRONTBACK": "mergi la stratul %1", "LOOKS_GOFORWARDBACKWARDLAYERS": "mergi %1 %2 straturi", "SOUND_PLAY": "pornește sunetul %1", "SOUND_CHANGEEFFECTBY": "modifică efectul %1 cu %2", "SOUND_SETEFFECTO": "setează efectul %1 la %2", "SOUND_CLEAREFFECTS": "șterge efectele audio", "SOUND_PLAYUNTILDONE": "redă sunetul %1 până la final", "SOUND_STOPALLSOUNDS": "oprește toate sunetele", "music.playDrumForBeats": "cântă la tobă %1 pentru %2 bătăi", "music.restForBeats": "ia o pauză pentru  %1 bătăi", "music.playNoteForBeats": "cântă nota  %1 pentru %2  bătăi", "music.setInstrument": "setează instrument la %1", "SOUND_CHANGEVOLUMEBY": "modifică volumul cu %1", "SOUND_SETVOLUMETO": "setează volumul la %1%", "music.changeTempo": "schimbă ritmul cu %1", "music.setTempo": "setează viteaza la %1", "pen.clear": "șterge tot", "pen.stamp": "ștampila", "pen.penDown": "stilou jos", "pen.penUp": "stilou sus", "pen.setColor": "setează culoarea stiloului la %1", "pen.changeHue": "schimbă culoarea stiloului cu %1", "pen.setColorParam": "setează %1 stiloului la %2", "pen.changeColorParam": "schimbă %1 stiloului cu %2", "pen.setHue": "setează culoarea stiloului la %1", "pen.changeShade": "schimbă nuanța stiloului cu %1", "pen.setShade": "setează nuanța stiloului la %1", "pen.changeSize": "schimbă grosimea stiloului cu %1", "pen.setSize": "setează grosimea stiloului la %1", "EVENT_WHENFLAGCLICKED": "când se dă click pe @greenFlag", "EVENT_WHENKEYPRESSED": "când tasta %1 este apăsată", "EVENT_WHENTHISSPRITECLICKED": "când se dă click pe acest personaj", "EVENT_WHENSTAGECLICKED": "când se dă clic pe scenă", "EVENT_WHENBACKDROPSWITCHESTO": "când decorul se schimbă la %1", "EVENT_WHENGREATERTHAN": "când %1>%2", "EVENT_WHENBROADCASTRECEIVED": "când primesc %1", "EVENT_BROADCAST": "difuzează %1", "EVENT_BROADCASTANDWAIT": "difuzează %1 și așteaptă", "CONTROL_WAIT": "așteaptă %1 secunde", "CONTROL_REPEAT": "repetă %1", "CONTROL_FOREVER": "la infinit", "CONTROL_IF": "dacă %1 atunci", "CONTROL_WAITUNTIL": "așteaptă până când %1", "CONTROL_REPEATUNTIL": "repetă până când %1", "CONTROL_STOP": "stop %1", "CONTROL_STARTASCLONE": "când încep ca și clonă", "CONTROL_CREATECLONEOF": "creează o clonă a %1", "CONTROL_DELETETHISCLONE": "șterge această clonă", "SENSING_ASKANDWAIT": "întreabă %1 și așteaptă", "videoSensing.videoToggle": "setează video ca %1", "videoSensing.setVideoTransparency": "setează transparența video la %1", "videoSensing.whenMotionGreaterThan": "când mișcarea video > %1", "SENSING_RESETTIMER": "resetează cronometru", "DATA_SETVARIABLETO": "setează %1 la %2", "DATA_CHANGEVARIABLEBY": "modifică %1 cu %2", "DATA_SHOWVARIABLE": "arată variabila %1", "DATA_HIDEVARIABLE": "ascunde variabila %1", "DATA_ADDTOLIST": "adaugă %1 la %2", "DATA_DELETEOFLIST": "șterge %1 din %2", "DATA_DELETEALLOFLIST": "șterge tot din %1", "MOTION_IFONEDGEBOUNCE": "dacă atinge marginea, ricoșează", "DATA_INSERTATLIST": "inserează %1 la %2 din %3", "DATA_REPLACEITEMOFLIST": "înlocuiește item %1 din %2 cu %3", "DATA_SHOWLIST": "arată lista %1", "DATA_HIDELIST": "ascunde lista %1", "SENSING_OF_XPOSITION": "poziția x", "SENSING_OF_YPOSITION": "poziția y", "SENSING_OF_DIRECTION": "direcția", "SENSING_OF_COSTUMENUMBER": "nr. costum", "LOOKS_COSTUMENUMBERNAME": "costumul %1", "SENSING_OF_SIZE": "mărime", "SENSING_OF_BACKDROPNAME": "denumire decor", "LOOKS_BACKDROPNUMBERNAME": "decor %1", "SENSING_OF_BACKDROPNUMBER": "nr. decor", "SOUND_VOLUME": "volum", "music.getTempo": "ritm", "SENSING_TOUCHINGOBJECT": "atinge %1?", "SENSING_TOUCHINGCOLOR": "atinge culoarea %1?", "SENSING_COLORISTOUCHINGCOLOR": "culoarea %1 atinge %2?", "SENSING_DISTANCETO": "distanța până la %1", "SENSING_ANSWER": "răspuns", "SENSING_KEYPRESSED": "tasta %1 apăsată?", "SENSING_MOUSEDOWN": "butonul mouse-ului e apăsat?", "SENSING_MOUSEX": "mouse x", "SENSING_MOUSEY": "mouse y", "SENSING_SETDRAGMODE": "setează mod tragere %1", "SENSING_LOUDNESS": "intensitatea sunetului", "videoSensing.videoOn": "%1 video față de %2", "SENSING_TIMER": "cronometru", "SENSING_OF": "%1 din %2", "SENSING_CURRENT": "%1 curent(ă)", "SENSING_DAYSSINCE2000": "zile din 2000", "SENSING_USERNAME": "nume utilizator", "OPERATORS_ADD": "%1 + %2", "OPERATORS_SUBTRACT": "%1  - %2", "OPERATORS_MULTIPLY": "%1 * %2", "OPERATORS_DIVIDE": "%1 / %2", "OPERATORS_RANDOM": "alege aleator între %1 și %2", "OPERATORS_LT": "%1 < %2", "OPERATORS_EQUALS": "%1  = %2", "OPERATORS_GT": "%1 > %2", "OPERATORS_AND": "%1 și %2", "OPERATORS_OR": "%1 sau %2", "OPERATORS_NOT": "nu %1", "OPERATORS_JOIN": "alătură %1 %2", "OPERATORS_LETTEROF": "litera %1 din %2", "OPERATORS_LENGTH": "lungimea lui %1", "OPERATORS_MOD": "%1 mod %2", "OPERATORS_ROUND": "rotunjește %1", "OPERATORS_MATHOP": "%1 din %2", "OPERATORS_CONTAINS": "%1 conține %2?", "DATA_ITEMOFLIST": "element %1 din %2", "DATA_ITEMNUMOFLIST": "nr. elementului %1 în %2", "DATA_LENGTHOFLIST": "lungimea lui %1", "DATA_LISTCONTAINSITEM": "%1 conține %2?", "CONTROL_ELSE": "altfel", "SENSING_USERID": "id utilizator", "SENSING_LOUD": "tare?", "text2speech.speakAndWaitBlock": "spune %1", "text2speech.setVoiceBlock": "setează vocea  %1", "text2speech.setLanguageBlock": "setează limba %1", "translate.translateBlock": "tradu %1 în %2", "translate.viewerLanguage": "limbă", "makeymakey.whenKeyPressed": "la apăsarea tastei %1", "makeymakey.whenKeysPressedInOrder": "la apăsarea în ordine a %1", "microbit.whenButtonPressed": "când butonul %1 este apăsat", "microbit.isButtonPressed": "butonul %1 este apăsat?", "microbit.whenGesture": "când e %1", "microbit.displaySymbol": "afișează %1", "microbit.displayText": "afișează textul %1", "microbit.clearDisplay": "șterge ecran", "microbit.whenTilted": "când este înclinat%1", "microbit.isTilted": "înclinat %1?", "microbit.tiltAngle": "unghiul de înclinare %1", "microbit.whenPinConnected": "când pinul %1 este conectat", "ev3.motorTurnClockwise": "motor %1 rotește înainte %2 secunde", "ev3.motorTurnCounterClockwise": "motor %1 rotește înapoi %2 secunde", "ev3.motorSetPower": "motor %1 setează putere la %2 %", "ev3.getMotorPosition": "motor %1 poziția", "ev3.whenButtonPressed": "când butonul %1 este apăsat", "ev3.whenDistanceLessThan": "când distanța < %1", "ev3.whenBrightnessLessThan": "când strălucirea  < %1", "ev3.buttonPressed": "butonul %1este apăsat?", "ev3.getDistance": "distanța", "ev3.getBrightness": "strălucire", "ev3.beepNote": "semnal sonor nota %1 pentru %2 secunde", "wedo2.motorOn": "pornește %1", "wedo2.motorOff": "oprește %1", "wedo2.startMotorPower": "setează puterea %1 la %2", "wedo2.setMotorDirection": "setează direcția %1 pe %2", "wedo2.whenDistance": "când distanța %1 %2", "wedo2.getDistance": "distanța", "wedo2.motorOnFor": "pornește %1  pentru %2 secunde", "wedo2.setLightHue": "setează culoare LED la %1", "wedo2.playNoteFor": "cântă nota %1 pentru %2 secunde", "wedo2.whenTilted": "când este înclinat %1", "wedo2.isTilted": "este înclinat %1?", "wedo2.getTiltAngle": "unghiul de înclinare %1", "gdxfor.whenGesture": "când e %1", "gdxfor.whenForcePushedOrPulled": "când senzorul de forță este %1", "gdxfor.getForce": "forță", "gdxfor.whenTilted": "la înclinarea %1", "gdxfor.isTilted": "înclinat %1?", "gdxfor.getTilt": "unghi de înclinare %1", "gdxfor.isFreeFalling": "în cădere?", "gdxfor.getSpin": "viteza rotației%1", "gdxfor.getAcceleration": "accelerație%1", "boost.motorOnFor": "pornește motorul %1 pentru %2 secunde", "boost.motorOnForRotation": "pornește motorul %1 pentru %2 rotații", "boost.motorOn": "pornește motorul %1", "boost.motorOff": "oprește motorul %1", "boost.setMotorPower": "setează viteza motorului %1 la %2 %", "boost.setMotorDirection": "setează motorul %1 în direcția %2", "boost.getMotorPosition": "poziția motorului %1", "boost.whenColor": "când este vizibilă cărămida %1", "boost.seeingColor": "vezi cărămida %1?", "boost.whenTilted": "când este înclinat %1", "boost.getTiltAngle": "unghiul de înclinare %1", "boost.setLightHue": "setează culoare LED la %1"}, "dropdowns": {}, "ignorelt": [], "soundEffects": ["înălțimea sunetului", "deplasare la stânga/dreapta"], "microbitWhen": ["mutat", "scuturat", "sărit"], "osis": ["alte scripturi pentru personaj"], "definePrefix": ["definește"], "defineSuffix": [], "palette": {"Motion": "Mișcare", "Looks": "Aspect", "Sound": "Sunet", "Events": "Evenimente", "Control": "Control", "Sensing": "Detectare", "Operators": "Operatori", "Variables": "Variabile", "My Blocks": "Blocurile mele"}, "math": ["modul", "partea întreagă", "rotunjire prin adaos", "radical", "sin", "cos", "tan", "asin", "acos", "atan", "ln", "log", "e ^", "10 ^"], "aliases": {"rotește la stânga %1 grade": "MOTION_TURNLEFT", "rotește la dreapta %1 grade": "MOTION_TURNRIGHT", "când se face click pe stegulețul verde": "EVENT_WHENFLAGCLICKED", "terminare": "scratchblocks:end"}, "name": "Română", "percentTranslated": 100} });
+  // Desenează toate blocurile Scratch din pagină
+  scratchblocks.renderMatching("pre.blocks", { style: "scratch3", languages: ["ro", "en"] });
+</script>
+</body>
+</html>
