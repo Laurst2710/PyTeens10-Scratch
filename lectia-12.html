@@ -304,7 +304,22 @@ for pas in range(40):
     </details>
   </div>
 
-  <h2>4. Quiz</h2>
+  <h2>4. Exercițiu</h2>
+  <div class="exercitiu">
+    <p>Desenați un triunghi echilateral cu latura de 100 de pași.</p>
+<pre class="python"><span class="comentariu"># Importăm clasa Turtle din modulul turtle</span>
+from turtle import Turtle
+<span class="comentariu"># Creăm țestoasa</span>
+turtle = Turtle()
+<span class="comentariu"># Desenăm 3 laturi, cu colțuri de 120 de grade</span>
+for latura in range(3):
+    turtle.forward(100)
+    turtle.right(120)</pre>
+    <p>Rezultatul corect este:</p>
+    <div class="rezultat">Un triunghi echilateral cu latura de 100 de pași.</div>
+  </div>
+
+  <h2>5. Quiz</h2>
   <div class="exercitiu quiz">
     <p class="intro">Alegeți un singur răspuns pentru fiecare întrebare, făcând clic pe variantă.</p>
     <p><strong>1.</strong> Cu câte grade se întoarce țestoasa la fiecare colț al unui pătrat? <em>(Faceți clic pe varianta corectă.)</em></p>
@@ -327,7 +342,7 @@ for pas in range(40):
     <div class="rezultat" id="rezultatQuiz"></div>
   </div>
 
-  <h2>5. Scrieți și rulați codul</h2>
+  <h2>6. Scrieți și rulați codul</h2>
   <p>Modificați codul din caseta de mai jos și apăsați butonul. Încercați să schimbați numărul de laturi sau culoarea.</p>
   <textarea id="casetaCod"># Importăm clasa Turtle
 from turtle import Turtle

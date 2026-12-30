@@ -212,19 +212,16 @@ varsta = int(input(<span class="sir">"Câți ani ai? "</span>))</pre>
     <tr><td><code>int</code></td><td>Transformă textul în număr</td><td><code>int("12")</code></td></tr>
   </table>
 
-  <h2>4. Scrieți și rulați codul</h2>
-  <p>Caseta de mai jos rulează programul direct în browser, cu Skulpt. Nu trebuie instalat nimic.</p>
-  <p>Răspunsurile pentru <code>input</code> se scriu în caseta „Date de intrare”, câte unul pe linie, în aceeași ordine în care programul le cere.</p>
-  <p>Dacă vreți să continuați în Thonny, copiați codul și lipiți-l în editorul Thonny. Acolo rulați programul cu butonul Run sau cu tasta F5, iar răspunsurile le scrieți direct în shell.</p>
+  <h2>4. Exercițiu</h2>
   <div class="exercitiu">
-    <div class="eticheta">Cod</div>
-    <textarea id="casetaCod" rows="7"># Citim numele și afișăm un mesaj
-nume = input("Cum te numești? ")
-print("Bună ziua,", nume)</textarea>
-    <div class="eticheta" style="margin-top:12px;">Date de intrare (câte un răspuns pe linie)</div>
-    <textarea id="casetaIntrare" rows="3">Ana</textarea>
-    <p><button onclick="ruleazaCodul()">Rulează</button> <button onclick="copiazaCodul()">Copiază codul</button> <button onclick="revinoLaExemplu()">Revino la exemplu</button></p>
-    <div class="rezultat" id="iesireCod"></div>
+    <p>Scrieți un program care cere numele și afișează un salut. Rulați-l și introduceți <code>Ana</code>.</p>
+<pre class="python"><span class="comentariu"># Citim numele de la tastatură</span>
+nume = input(<span class="sir">"Cum vă numiți? "</span>)
+<span class="comentariu"># Afișăm salutul cu numele introdus</span>
+print(<span class="sir">"Bună, "</span> + nume + <span class="sir">"!"</span>)</pre>
+    <p>Rezultatul corect este:</p>
+    <div class="rezultat">Cum vă numiți? Ana
+Bună, Ana!</div>
   </div>
 
   <h2>5. Quiz</h2>
@@ -253,6 +250,21 @@ print("Bună ziua,", nume)</textarea>
 
     <p><button onclick="verificaQuiz()">Verificați răspunsurile</button></p>
     <div class="rezultat" id="rezultatQuiz"></div>
+  </div>
+
+  <h2>6. Scrieți și rulați codul</h2>
+  <p>Caseta de mai jos rulează programul direct în browser, cu Skulpt. Nu trebuie instalat nimic.</p>
+  <p>Răspunsurile pentru <code>input</code> se scriu în caseta „Date de intrare”, câte unul pe linie, în aceeași ordine în care programul le cere.</p>
+  <p>Dacă vreți să continuați în Thonny, copiați codul și lipiți-l în editorul Thonny. Acolo rulați programul cu butonul Run sau cu tasta F5, iar răspunsurile le scrieți direct în shell.</p>
+  <div class="exercitiu">
+    <div class="eticheta">Cod</div>
+    <textarea id="casetaCod" rows="7"># Citim numele și afișăm un mesaj
+nume = input("Cum te numești? ")
+print("Bună ziua,", nume)</textarea>
+    <div class="eticheta" style="margin-top:12px;">Date de intrare (câte un răspuns pe linie)</div>
+    <textarea id="casetaIntrare" rows="3">Ana</textarea>
+    <p><button onclick="ruleazaCodul()">Rulează</button> <button onclick="copiazaCodul()">Copiază codul</button> <button onclick="revinoLaExemplu()">Revino la exemplu</button></p>
+    <div class="rezultat" id="iesireCod"></div>
   </div>
 
 </div>
